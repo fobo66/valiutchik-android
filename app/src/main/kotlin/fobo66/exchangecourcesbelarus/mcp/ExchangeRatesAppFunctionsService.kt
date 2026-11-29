@@ -18,7 +18,7 @@ package fobo66.exchangecourcesbelarus.mcp
 
 import android.os.Build
 import androidx.annotation.RequiresApi
-import androidx.appfunctions.AppFunction
+import androidx.appfunctions.AppFunctionDeclaration
 import androidx.appfunctions.AppFunctionService
 import androidx.appfunctions.AppFunctionServiceEntryPoint
 import fobo66.valiutchik.domain.usecases.LoadExchangeRates
@@ -37,12 +37,12 @@ abstract class ExchangeRatesAppFunctionsService : AppFunctionService() {
     private val loadExchangeRates: LoadExchangeRates by inject()
 
     /**
-     * Load exchange rate for the provided currency for today.
+     * Load currency exchange rate in BYN for the provided currency for today.
      *
      * @param currency Currency code in ISO 4217 format. Example: USD, EUR
      * @return exchange rate in BYN, or null if the currency is not supported
      */
-    @AppFunction(isDescribedByKDoc = true)
+    @AppFunctionDeclaration(isDescribedByKDoc = true)
     suspend fun loadExchangeRateForCurrency(currency: String): String? =
         withContext(Dispatchers.Default) {
             val rate = loadExchangeRates()
