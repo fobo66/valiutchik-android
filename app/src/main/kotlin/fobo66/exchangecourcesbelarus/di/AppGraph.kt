@@ -27,11 +27,12 @@ import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.SingleIn
 import dev.zacsweers.metrox.android.MetroAppComponentProviders
 import dev.zacsweers.metrox.viewmodel.ViewModelGraph
+import fobo66.valiutchik.api.di.CredentialsModule
 import fobo66.valiutchik.core.di.AndroidThirdPartyModule
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 
-@DependencyGraph(AppScope::class, bindingContainers = [])
+@DependencyGraph(AppScope::class, bindingContainers = [CredentialsModule::class])
 interface AppGraph :
     MetroAppComponentProviders,
     ViewModelGraph {
