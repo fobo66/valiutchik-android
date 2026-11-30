@@ -24,8 +24,6 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import androidx.xr.compose.material3.EnableXrComponentOverrides
-import androidx.xr.compose.material3.ExperimentalMaterial3XrApi
 import com.slack.circuit.foundation.Circuit
 import com.slack.circuit.foundation.CircuitCompositionLocals
 import dev.fobo66.valiutchik.ui.main.MainContent
@@ -43,7 +41,6 @@ import dev.zacsweers.metrox.viewmodel.MetroViewModelFactory
 @Inject
 class MainActivity(private val metroVmf: MetroViewModelFactory, private val circuit: Circuit) :
     ComponentActivity() {
-    @OptIn(ExperimentalMaterial3XrApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
@@ -52,15 +49,13 @@ class MainActivity(private val metroVmf: MetroViewModelFactory, private val circ
 
         setContent {
             AppTheme {
-                    CompositionLocalProvider(LocalMetroViewModelFactory provides metroVmf) {
-                        EnableXrComponentOverrides {
-                            CircuitCompositionLocals(circuit) {
-                                MainContent()
-                            }
-
-                            ReportDrawn()
-                        }
+                CompositionLocalProvider(LocalMetroViewModelFactory provides metroVmf) {
+                    CircuitCompositionLocals(circuit) {
+                        MainContent()
                     }
+
+                    ReportDrawn()
+                }
             }
         }
     }

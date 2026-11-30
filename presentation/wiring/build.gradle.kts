@@ -20,6 +20,8 @@ import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 
 plugins {
     id("buildlogic.library-conventions")
+    alias(libs.plugins.android.lint)
+    alias(libs.plugins.koin.compiler)
     alias(libs.plugins.metro)
 }
 
