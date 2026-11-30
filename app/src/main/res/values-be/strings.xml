@@ -24,4 +24,5 @@
   <string name="widget_action_refresh">Аднавіць</string>
   <string name="currency_rate_buy">%1$d %2$s пакупка</string>
   <string name="currency_rate_sell">%1$d %2$s продаж</string>
+  <string name="app_function_description">Знайсці найлепшы абменны курс дадзенай валюты на сёння</string>
 </resources>

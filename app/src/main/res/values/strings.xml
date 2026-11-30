@@ -24,5 +24,5 @@
   <string name="widget_action_refresh">Refresh</string>
   <string name="currency_rate_buy">%1$d %2$s buying</string>
   <string name="currency_rate_sell">%1$d %2$s selling</string>
-  <string name="app_function_description">This app loads </string>
+  <string name="app_function_description">Load the best BYN exchange rate for the given currency for today</string>
 </resources>
