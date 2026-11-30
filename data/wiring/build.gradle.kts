@@ -34,9 +34,9 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
-                implementation(project(":api:api"))
-                implementation(project(":data:api"))
-                implementation(project(":data:impl"))
+                api(project(":api:api"))
+                api(project(":data:api"))
+                api(project(":data:impl"))
                 implementation(libs.kotlinx.coroutines.core)
                 implementation(libs.androidx.annotation)
                 implementation(libs.androidx.collection)

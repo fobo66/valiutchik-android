@@ -34,7 +34,8 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
-                implementation(project(":api:impl"))
+                api(project(":api:api"))
+                api(project(":api:impl"))
 
                 implementation(libs.koin.core)
 

@@ -82,11 +82,10 @@ aboutLibraries {
 dependencies {
     implementation(project(":ui"))
     implementation(project(":widget"))
-    implementation(project(":domain:api"))
-    implementation(project(":domain:wiring"))
-    implementation(project(":presentation:wiring"))
-    implementation(project(":api:wiring"))
-    implementation(project(":data:wiring"))
+    api(project(":domain:wiring"))
+    api(project(":presentation:wiring"))
+    api(project(":api:wiring"))
+    api(project(":data:wiring"))
 
     // kotlin
     implementation(libs.kotlinx.coroutines.android)

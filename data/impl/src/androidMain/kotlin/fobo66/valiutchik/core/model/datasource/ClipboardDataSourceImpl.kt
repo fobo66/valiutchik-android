@@ -30,11 +30,12 @@ private const val CLIP_LABEL = "CURRENCY_EXCHANGE_RATE"
 @ContributesBinding(AppScope::class)
 class ClipboardDataSourceImpl(private val context: Context) : ClipboardDataSource {
 
+    @Suppress("UsePropertyAccessSyntax") // false positive
     override suspend fun copyToClipboard(value: CharSequence): Boolean {
         val clipData = ClipData.newPlainText(CLIP_LABEL, value)
         val clipboardManager = context.getSystemService<ClipboardManager>()
         return clipboardManager?.let {
-            it.primaryClip = clipData
+            it.setPrimaryClip(clipData)
             it.hasPrimaryClip()
         } == true
     }

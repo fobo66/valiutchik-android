@@ -28,11 +28,10 @@ import dev.zacsweers.metro.SingleIn
 import dev.zacsweers.metrox.android.MetroAppComponentProviders
 import dev.zacsweers.metrox.viewmodel.ViewModelGraph
 import fobo66.valiutchik.core.di.AndroidThirdPartyModule
-import fobo66.valiutchik.domain.di.DomainModule
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 
-@DependencyGraph(AppScope::class, bindingContainers = [DomainModule::class])
+@DependencyGraph(AppScope::class, bindingContainers = [])
 interface AppGraph :
     MetroAppComponentProviders,
     ViewModelGraph {
