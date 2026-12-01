@@ -1,5 +1,5 @@
 /*
- *    Copyright 2025 Andrey Mukamolov
+ *    Copyright 2026 Andrey Mukamolov
  *
  *    Licensed under the Apache License, Version 2.0 (the "License");
  *    you may not use this file except in compliance with the License.
@@ -24,13 +24,13 @@ import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.lazy.GridCells
 import androidx.glance.appwidget.lazy.LazyVerticalGrid
 import androidx.glance.appwidget.lazy.LazyVerticalGridScope
-import androidx.glance.appwidget.lazy.items
 import androidx.glance.appwidget.lazy.itemsIndexed
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.padding
 import kotlin.math.ceil
+import kotlinx.collections.immutable.ImmutableList
 
 /**
  * A variant of [LazyVerticalGrid] that clips its scrolling content to a rounded rectangle.
@@ -79,7 +79,7 @@ fun RoundedScrollingLazyVerticalGrid(
 @Composable
 fun <T> RoundedScrollingLazyVerticalGrid(
     gridCells: Int,
-    items: List<T>,
+    items: ImmutableList<T>,
     itemContentProvider: @Composable (item: T) -> Unit,
     modifier: GlanceModifier = GlanceModifier,
     horizontalAlignment: Alignment.Horizontal = Alignment.Start,

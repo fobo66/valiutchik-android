@@ -27,13 +27,14 @@ plugins {
 extensions.configure<DetektExtension> {
     autoCorrect = true
     parallel = true
+    buildUponDefaultConfig = true
 }
 
 tasks.withType<Detekt> {
     jvmTarget = TARGET_JVM_VERSION
     autoCorrect = true
     reports {
-        checkstyle.required.set(true)
+        checkstyle.required = true
     }
 }
 

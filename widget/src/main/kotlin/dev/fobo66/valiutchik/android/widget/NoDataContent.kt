@@ -1,5 +1,5 @@
 /*
- *    Copyright 2025 Andrey Mukamolov
+ *    Copyright 2026 Andrey Mukamolov
  *
  *    Licensed under the Apache License, Version 2.0 (the "License");
  *    you may not use this file except in compliance with the License.
@@ -17,6 +17,7 @@
 package dev.fobo66.valiutchik.android.widget
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.ColorFilter
@@ -63,6 +64,7 @@ fun NoDataContent(
     modifier: GlanceModifier = GlanceModifier
 ) {
     @Composable
+    @ReadOnlyComposable
     fun showIcon() = LocalSize.current.height >= 180.dp
 
     Column(

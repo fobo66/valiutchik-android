@@ -18,6 +18,7 @@ package dev.fobo66.valiutchik.android.widget
 
 import androidx.annotation.DrawableRes
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -425,6 +426,7 @@ private inline fun takeComposableIf(
  * appropriate corner radius.
  */
 @Composable
+@ReadOnlyComposable
 private fun GlanceModifier.filledContainer(): GlanceModifier =
     cornerRadius(ActionListLayoutDimensions.filledItemCornerRadius)
         .padding(ActionListLayoutDimensions.filledItemPadding)
@@ -453,6 +455,7 @@ private enum class ActionListLayoutSize(val maxWidth: Dp) {
          * widget size.
          */
         @Composable
+        @ReadOnlyComposable
         fun fromLocalSize(): ActionListLayoutSize {
             val width = LocalSize.current.width
 
@@ -466,6 +469,7 @@ private enum class ActionListLayoutSize(val maxWidth: Dp) {
         }
 
         @Composable
+        @ReadOnlyComposable
         fun showTitleBar(): Boolean = LocalSize.current.height >= 180.dp
     }
 }
@@ -475,6 +479,7 @@ private object ActionListLayoutTextStyles {
      * Style for the text displayed as title within each item.
      */
     @Composable
+    @ReadOnlyComposable
     fun headlineText(): TextStyle = TextStyle(
         fontWeight = FontWeight.Normal,
         fontSize =
@@ -490,6 +495,7 @@ private object ActionListLayoutTextStyles {
      * Style for the text displayed as supporting text within each item.
      */
     @Composable
+    @ReadOnlyComposable
     fun mainText(): TextStyle = TextStyle(
         color = GlanceTheme.colors.primary,
         fontSize = if (ActionListLayoutSize.fromLocalSize() == Small) {
@@ -508,6 +514,7 @@ private object ActionListLayoutTextStyles {
      * Style for the text displayed as supporting text within each item.
      */
     @Composable
+    @ReadOnlyComposable
     fun supportingText(): TextStyle = TextStyle(
         fontWeight = FontWeight.Normal,
         fontSize = if (ActionListLayoutSize.fromLocalSize() == Small) {
