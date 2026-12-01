@@ -27,9 +27,13 @@ open class App :
     Application(),
     KoinComponent,
     MetroApplication {
-    override val appComponentProviders: MetroAppComponentProviders by lazy {
-        createGraphFactory<AppGraph.Factory>().create(
-            this
-        )
+    private lateinit var appGraph: AppGraph
+
+    override fun onCreate() {
+        super.onCreate()
+        appGraph = createGraphFactory<AppGraph.Factory>().create(this)
     }
+
+    override val appComponentProviders: MetroAppComponentProviders
+        get() = appGraph
 }
