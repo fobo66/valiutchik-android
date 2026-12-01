@@ -51,7 +51,7 @@ Compose:
   LambdaParameterInRestartableEffect:
     active: true
   Material2:
-    active: false
+    active: true
   ModifierClickableOrder:
     active: true
   ModifierComposed:
@@ -79,7 +79,7 @@ Compose:
   PreviewAnnotationNaming:
     active: true
   PreviewNaming:
-    active: false
+    active: true
   PreviewPublic:
     active: true
   RememberContentMissing:
@@ -89,7 +89,7 @@ Compose:
   StateParam:
     active: true
   UnstableCollections:
-    active: false
+    active: true
   ViewModelForwarding:
     active: true
   ViewModelInjection:
