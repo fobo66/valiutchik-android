@@ -29,7 +29,7 @@ import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.map
 
 @Inject
-@ViewModelKey
+@ViewModelKey(OpenSourceLicensesViewModel::class)
 @ContributesIntoMap(AppScope::class, binding<ViewModel>())
 class OpenSourceLicensesViewModelImpl(loadOpenSourceLicenses: LoadOpenSourceLicenses) :
     OpenSourceLicensesViewModel() {

@@ -42,7 +42,7 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 
 @Inject
-@ViewModelKey
+@ViewModelKey(MainViewModel::class)
 @ContributesIntoMap(AppScope::class, binding<ViewModel>())
 class MainViewModelImpl(
     private val copyCurrencyRateToClipboard: CopyCurrencyRateToClipboard,
