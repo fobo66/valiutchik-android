@@ -18,19 +18,20 @@ package fobo66.valiutchik.core.di
 
 import android.content.Context
 import androidx.datastore.core.DataStore
-import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.preferencesDataStoreFile
+import androidx.datastore.preferences.preferencesDataStore
 import app.cash.sqldelight.async.coroutines.synchronous
 import app.cash.sqldelight.driver.android.AndroidSqliteDriver
 import dev.fobo66.valiutchik.core.db.Database
 import dev.zacsweers.metro.AppScope
-import dev.zacsweers.metro.DependencyGraph
+import dev.zacsweers.metro.BindingContainer
 import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.SingleIn
 
-@DependencyGraph(AppScope::class)
-interface AndroidThirdPartyModule : ThirdPartyModule {
+internal val Context.preferences by preferencesDataStore(PREFERENCES_NAME)
+
+@BindingContainer
+object AndroidThirdPartyModule {
     @Provides
     @SingleIn(AppScope::class)
     fun provideDatabase(context: Context): Database {
@@ -40,13 +41,5 @@ interface AndroidThirdPartyModule : ThirdPartyModule {
 
     @Provides
     @SingleIn(AppScope::class)
-    fun providePreferences(context: Context): DataStore<Preferences> =
-        PreferenceDataStoreFactory.create {
-            context.preferencesDataStoreFile(PREFERENCES_NAME)
-        }
-
-    @DependencyGraph.Factory
-    fun interface Factory {
-        fun create(@Provides context: Context): AndroidThirdPartyModule
-    }
+    fun providePreferences(context: Context): DataStore<Preferences> = context.preferences
 }

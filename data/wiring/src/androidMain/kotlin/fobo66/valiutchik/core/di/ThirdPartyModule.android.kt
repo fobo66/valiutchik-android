@@ -17,9 +17,7 @@
 package fobo66.valiutchik.core.di
 
 import androidx.datastore.core.DataStore
-import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.preferencesDataStoreFile
 import app.cash.sqldelight.async.coroutines.synchronous
 import app.cash.sqldelight.db.SqlDriver
 import app.cash.sqldelight.driver.android.AndroidSqliteDriver
@@ -35,8 +33,6 @@ actual val thirdPartyModule: Module = module {
     }
 
     single<DataStore<Preferences>> {
-        PreferenceDataStoreFactory.create {
-            androidContext().preferencesDataStoreFile(PREFERENCES_NAME)
-        }
+        androidContext().preferences
     }
 }

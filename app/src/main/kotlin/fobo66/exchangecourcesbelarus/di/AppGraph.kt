@@ -17,12 +17,12 @@
 package fobo66.exchangecourcesbelarus.di
 
 import android.content.Context
+import androidx.work.WorkManager
 import com.slack.circuit.foundation.Circuit
 import com.slack.circuit.runtime.presenter.Presenter
 import com.slack.circuit.runtime.ui.Ui
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.DependencyGraph
-import dev.zacsweers.metro.Includes
 import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.SingleIn
 import dev.zacsweers.metrox.android.MetroAppComponentProviders
@@ -32,7 +32,10 @@ import fobo66.valiutchik.core.di.AndroidThirdPartyModule
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 
-@DependencyGraph(AppScope::class, bindingContainers = [CredentialsModule::class])
+@DependencyGraph(
+    AppScope::class,
+    bindingContainers = [CredentialsModule::class, AndroidThirdPartyModule::class]
+)
 interface AppGraph :
     MetroAppComponentProviders,
     ViewModelGraph {
@@ -51,11 +54,11 @@ interface AppGraph :
     @Provides
     fun provideDispatcher(): CoroutineDispatcher = Dispatchers.Default
 
+    @Provides
+    fun provideWorkManager(context: Context): WorkManager = WorkManager.getInstance(context)
+
     @DependencyGraph.Factory
     fun interface Factory {
-        fun create(
-            @Provides context: Context,
-            @Includes thirdPartyModule: AndroidThirdPartyModule
-        ): AppGraph
+        fun create(@Provides context: Context): AppGraph
     }
 }
