@@ -20,6 +20,6 @@ import android.content.Context
 import androidx.work.ListenableWorker
 import androidx.work.WorkerParameters
 
-interface ListenableWorkerAssistedFactory {
-    fun create(appContext: Context, workerParameters: WorkerParameters): ListenableWorker
+interface ListenableWorkerAssistedFactory<T : ListenableWorker> {
+    fun create(context: Context, workerParameters: WorkerParameters): T
 }

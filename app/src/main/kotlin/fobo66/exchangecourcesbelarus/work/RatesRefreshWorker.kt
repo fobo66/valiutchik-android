@@ -20,6 +20,11 @@ import android.content.Context
 import androidx.glance.appwidget.updateAll
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Assisted
+import dev.zacsweers.metro.AssistedFactory
+import dev.zacsweers.metro.AssistedInject
+import dev.zacsweers.metro.ContributesIntoMap
 import fobo66.exchangecourcesbelarus.ui.widget.CurrencyWidget
 import fobo66.valiutchik.domain.entities.RefreshException
 import fobo66.valiutchik.domain.usecases.ForceRefreshExchangeRates
@@ -29,12 +34,13 @@ import kotlin.time.measureTime
 
 const val WORKER_ARG_LOCATION_AVAILABLE = "isLocationAvailable"
 
+@AssistedInject
 class RatesRefreshWorker(
     private val refreshExchangeRates: ForceRefreshExchangeRates,
     private val refreshExchangeRatesForDefaultCity: ForceRefreshExchangeRatesForDefaultCity,
-    appContext: Context,
-    params: WorkerParameters
-) : CoroutineWorker(appContext, params) {
+    @Assisted context: Context,
+    @Assisted workerParameters: WorkerParameters
+) : CoroutineWorker(context, workerParameters) {
     override suspend fun doWork(): Result = try {
         val refreshTime = measureTime {
             val isLocationAvailable =
@@ -55,4 +61,9 @@ class RatesRefreshWorker(
         Napier.e("Background refresh failed", e)
         Result.failure()
     }
+
+    @AssistedFactory
+    @ContributesIntoMap(AppScope::class)
+    @WorkerAssistedFactoryKey(RatesRefreshWorker::class)
+    interface Factory : ListenableWorkerAssistedFactory<RatesRefreshWorker>
 }

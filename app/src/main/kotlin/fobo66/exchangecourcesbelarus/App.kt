@@ -17,6 +17,8 @@
 package fobo66.exchangecourcesbelarus
 
 import android.app.Application
+import androidx.work.Configuration
+import androidx.work.DelegatingWorkerFactory
 import dev.zacsweers.metro.createGraphFactory
 import dev.zacsweers.metrox.android.MetroAppComponentProviders
 import dev.zacsweers.metrox.android.MetroApplication
@@ -26,7 +28,8 @@ import org.koin.core.component.KoinComponent
 open class App :
     Application(),
     KoinComponent,
-    MetroApplication {
+    MetroApplication,
+    Configuration.Provider {
     private lateinit var appGraph: AppGraph
 
     override fun onCreate() {
@@ -36,4 +39,13 @@ open class App :
 
     override val appComponentProviders: MetroAppComponentProviders
         get() = appGraph
+    override val workManagerConfiguration: Configuration
+        get() = Configuration.Builder()
+            .setMinimumLoggingLevel(android.util.Log.INFO)
+            .setWorkerFactory(
+                DelegatingWorkerFactory().apply {
+                    addFactory(appGraph.metroWorkerFactory)
+                }
+            )
+            .build()
 }

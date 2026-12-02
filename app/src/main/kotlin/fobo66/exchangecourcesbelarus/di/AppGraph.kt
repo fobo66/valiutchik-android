@@ -17,18 +17,23 @@
 package fobo66.exchangecourcesbelarus.di
 
 import android.content.Context
+import androidx.work.ListenableWorker
 import androidx.work.WorkManager
 import com.slack.circuit.foundation.Circuit
 import com.slack.circuit.runtime.presenter.Presenter
 import com.slack.circuit.runtime.ui.Ui
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.DependencyGraph
+import dev.zacsweers.metro.Multibinds
 import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.SingleIn
 import dev.zacsweers.metrox.android.MetroAppComponentProviders
 import dev.zacsweers.metrox.viewmodel.ViewModelGraph
+import fobo66.exchangecourcesbelarus.work.ListenableWorkerAssistedFactory
+import fobo66.exchangecourcesbelarus.work.MetroWorkerFactory
 import fobo66.valiutchik.api.di.CredentialsModule
 import fobo66.valiutchik.core.di.AndroidThirdPartyModule
+import kotlin.reflect.KClass
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 
@@ -40,6 +45,14 @@ interface AppGraph :
     MetroAppComponentProviders,
     ViewModelGraph {
     val context: Context
+
+    @Multibinds(allowEmpty = true)
+    val assistedWorkerFactories: Map<
+        KClass<out ListenableWorkerAssistedFactory<out ListenableWorker>>,
+        () -> ListenableWorkerAssistedFactory<out ListenableWorker>
+        >
+
+    val metroWorkerFactory: MetroWorkerFactory
 
     @Provides
     @SingleIn(AppScope::class)

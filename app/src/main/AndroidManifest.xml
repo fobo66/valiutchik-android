@@ -63,9 +63,6 @@
         android:exported="false"
         tools:node="merge">
       <meta-data
-          android:name="fobo66.exchangecourcesbelarus.init.KoinInitializer"
-          android:value="androidx.startup" />
-      <meta-data
           android:name="androidx.work.WorkManagerInitializer"
           android:value="androidx.startup"
           tools:node="remove" />

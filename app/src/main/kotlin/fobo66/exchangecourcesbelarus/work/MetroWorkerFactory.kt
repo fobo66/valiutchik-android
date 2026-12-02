@@ -20,18 +20,24 @@ import android.content.Context
 import androidx.work.ListenableWorker
 import androidx.work.WorkerFactory
 import androidx.work.WorkerParameters
+import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.MapKey
+import io.github.aakira.napier.Napier
 import kotlin.reflect.KClass
 
+@Inject
 class MetroWorkerFactory(
-    private val assistedWorkerFactories:
-    Map<KClass<out ListenableWorkerAssistedFactory>, () -> ListenableWorkerAssistedFactory>
+    private val assistedWorkerFactories: Map<
+        KClass<out ListenableWorkerAssistedFactory<out ListenableWorker>>,
+        () -> ListenableWorkerAssistedFactory<out ListenableWorker>
+        >
 ) : WorkerFactory() {
     override fun createWorker(
         appContext: Context,
         workerClassName: String,
         workerParameters: WorkerParameters
     ): ListenableWorker? {
+        Napier.d { "Trying to create worker $workerClassName" }
         val clazz = Class.forName(workerClassName).kotlin
         return assistedWorkerFactories[clazz]?.invoke()?.create(appContext, workerParameters)
     }
@@ -54,5 +60,5 @@ class MetroWorkerFactory(
 )
 @Retention(AnnotationRetention.RUNTIME)
 public annotation class WorkerAssistedFactoryKey(
-    val value: KClass<out ListenableWorkerAssistedFactory> = Nothing::class
+    val value: KClass<out ListenableWorker> = Nothing::class
 )
