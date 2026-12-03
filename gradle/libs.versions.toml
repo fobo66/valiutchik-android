@@ -1,6 +1,6 @@
 [versions]
 aboutLibraries = "15.3.0"
-androidGradlePlugin = "9.6.0-alpha08"
+androidGradlePlugin = "9.6.0-alpha07"
 androidxActivity = "1.13.0"
 androidxAnnotations = "1.11.0"
 androidxAppFunctions = "1.0.0"

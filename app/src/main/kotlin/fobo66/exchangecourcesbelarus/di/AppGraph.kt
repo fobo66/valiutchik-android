@@ -29,7 +29,7 @@ import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.SingleIn
 import dev.zacsweers.metrox.android.MetroAppComponentProviders
 import dev.zacsweers.metrox.viewmodel.ViewModelGraph
-import fobo66.exchangecourcesbelarus.work.ListenableWorkerAssistedFactory
+import fobo66.exchangecourcesbelarus.work.ListenableWorkerFactory
 import fobo66.exchangecourcesbelarus.work.MetroWorkerFactory
 import fobo66.valiutchik.api.di.CredentialsModule
 import fobo66.valiutchik.core.di.AndroidThirdPartyModule
@@ -46,10 +46,10 @@ interface AppGraph :
     ViewModelGraph {
     val context: Context
 
-    @Multibinds(allowEmpty = true)
+    @Multibinds
     val assistedWorkerFactories: Map<
-        KClass<out ListenableWorkerAssistedFactory<out ListenableWorker>>,
-        () -> ListenableWorkerAssistedFactory<out ListenableWorker>
+        KClass<out ListenableWorker>,
+        () -> ListenableWorkerFactory
         >
 
     val metroWorkerFactory: MetroWorkerFactory

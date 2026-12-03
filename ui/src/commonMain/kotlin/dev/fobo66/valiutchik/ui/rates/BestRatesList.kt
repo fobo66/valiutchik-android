@@ -70,6 +70,7 @@ import valiutchik.ui.generated.resources.ic_share
 import valiutchik.ui.generated.resources.share_description
 import valiutchik.ui.generated.resources.title_rates
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun BestRatesGrid(
     bestCurrencyRates: ImmutableList<BestCurrencyRate>,

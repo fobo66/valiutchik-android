@@ -47,6 +47,8 @@ class CleanupWorker(
 
     @AssistedFactory
     @ContributesIntoMap(AppScope::class)
-    @WorkerAssistedFactoryKey(CleanupWorker::class)
-    interface Factory : ListenableWorkerAssistedFactory<CleanupWorker>
+    @WorkerFactoryKey(CleanupWorker::class)
+    interface Factory : ListenableWorkerFactory {
+        override fun create(context: Context, workerParameters: WorkerParameters): CleanupWorker
+    }
 }

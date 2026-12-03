@@ -28,8 +28,8 @@ import kotlin.reflect.KClass
 @Inject
 class MetroWorkerFactory(
     private val assistedWorkerFactories: Map<
-        KClass<out ListenableWorkerAssistedFactory<out ListenableWorker>>,
-        () -> ListenableWorkerAssistedFactory<out ListenableWorker>
+        KClass<out ListenableWorker>,
+        () -> ListenableWorkerFactory
         >
 ) : WorkerFactory() {
     override fun createWorker(
@@ -45,11 +45,11 @@ class MetroWorkerFactory(
 
 /**
  * A [MapKey] annotation for binding
- * [manually assisted Worker factories][ListenableWorkerAssistedFactory] in a multibinding map.
+ * [Worker factories][ListenableWorkerFactory] in a multibinding map.
  *
  * @property value The factory class used as the key. Defaults to the annotated class when omitted.
  */
-@MapKey(implicitClassKey = true)
+@MapKey
 @Target(
     AnnotationTarget.FUNCTION,
     AnnotationTarget.FIELD,
@@ -59,6 +59,4 @@ class MetroWorkerFactory(
     AnnotationTarget.TYPE
 )
 @Retention(AnnotationRetention.RUNTIME)
-public annotation class WorkerAssistedFactoryKey(
-    val value: KClass<out ListenableWorker> = Nothing::class
-)
+public annotation class WorkerFactoryKey(val value: KClass<out ListenableWorker>)

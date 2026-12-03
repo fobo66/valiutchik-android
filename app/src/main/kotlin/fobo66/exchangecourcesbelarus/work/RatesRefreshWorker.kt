@@ -64,6 +64,11 @@ class RatesRefreshWorker(
 
     @AssistedFactory
     @ContributesIntoMap(AppScope::class)
-    @WorkerAssistedFactoryKey(RatesRefreshWorker::class)
-    interface Factory : ListenableWorkerAssistedFactory<RatesRefreshWorker>
+    @WorkerFactoryKey(RatesRefreshWorker::class)
+    interface Factory : ListenableWorkerFactory {
+        override fun create(
+            context: Context,
+            workerParameters: WorkerParameters
+        ): RatesRefreshWorker
+    }
 }

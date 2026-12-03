@@ -1,5 +1,5 @@
 /*
- *    Copyright 2025 Andrey Mukamolov
+ *    Copyright 2026 Andrey Mukamolov
  *
  *    Licensed under the Apache License, Version 2.0 (the "License");
  *    you may not use this file except in compliance with the License.
@@ -17,7 +17,6 @@
 package dev.fobo66.valiutchik.ui.licenses
 
 import androidx.compose.animation.Crossfade
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -37,7 +36,6 @@ import kotlinx.collections.immutable.persistentListOf
 import org.jetbrains.compose.resources.stringResource
 import valiutchik.ui.generated.resources.Res
 import valiutchik.ui.generated.resources.license_authors
-import valiutchik.ui.generated.resources.see_license_click_label
 import valiutchik.ui.generated.resources.title_activity_oss_licenses
 
 @Composable
@@ -80,24 +78,21 @@ fun OpenSourceLicense(
     modifier: Modifier = Modifier
 ) {
     ListItem(
-        headlineContent = {
-            Text(text = item.project)
+        modifier = modifier,
+        onClick = {
+            item.url?.let {
+                onItemClick(it)
+            }
+        },
+        overlineContent = {
+            Text(text = stringResource(Res.string.license_authors, item.authors))
         },
         supportingContent = {
-            Column {
-                Text(text = item.licenses)
-                Text(text = stringResource(Res.string.license_authors, item.authors))
-            }
+            Text(text = item.licenses)
         },
-        modifier = modifier
-            .clickable(
-                enabled = item.url != null,
-                onClickLabel = stringResource(Res.string.see_license_click_label)
-            ) {
-                item.url?.let {
-                    onItemClick(it)
-                }
-            }
+        content = {
+            Text(text = item.project)
+        }
     )
 }
 

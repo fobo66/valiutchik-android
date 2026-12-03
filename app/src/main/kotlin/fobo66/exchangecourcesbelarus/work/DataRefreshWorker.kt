@@ -51,6 +51,8 @@ class DataRefreshWorker(
 
     @AssistedFactory
     @ContributesIntoMap(AppScope::class)
-    @WorkerAssistedFactoryKey(DataRefreshWorker::class)
-    interface Factory : ListenableWorkerAssistedFactory<DataRefreshWorker>
+    @WorkerFactoryKey(DataRefreshWorker::class)
+    interface Factory : ListenableWorkerFactory {
+        override fun create(context: Context, workerParameters: WorkerParameters): DataRefreshWorker
+    }
 }
