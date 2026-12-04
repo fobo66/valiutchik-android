@@ -17,14 +17,18 @@
 package dev.fobo66.valiutchik.ui.rates
 
 import com.slack.circuit.runtime.CircuitUiState
-import com.slack.circuit.runtime.screen.ParcelableScreen
-import dev.fobo66.valiutchik.ui.entities.Parcelize
+import com.slack.circuitx.adaptive.ExperimentalCircuitAdaptiveApi
+import com.slack.circuitx.adaptive.PaneScreen
+import com.slack.circuitx.adaptive.PaneStyle
 import fobo66.valiutchik.domain.entities.BestCurrencyRate
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 
-@Parcelize
-data object RatesScreen : ParcelableScreen {
+@OptIn(ExperimentalCircuitAdaptiveApi::class)
+data object RatesScreen : PaneScreen {
+    override val paneStyle: PaneStyle
+        get() = PaneStyle.List
+
     data class State(
         val isLocationPermissionGranted: Boolean = false,
         val isLoading: Boolean = false,

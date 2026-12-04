@@ -67,6 +67,8 @@ kotlin {
                 implementation(libs.koin.viewmodel)
                 implementation(libs.metrox.viewmodel.compose)
                 implementation(libs.circuit.foundation)
+                implementation(libs.circuit.runtime)
+                implementation(libs.circuit.adaptive)
             }
         }
 
@@ -86,14 +88,18 @@ kotlin {
 
         named("desktopMain") {
             dependencies {
-                implementation(compose.desktop.currentOs)
+                implementation(libs.compose.ui)
+                implementation(libs.compose.foundation)
+                implementation(libs.compose.material)
                 implementation(libs.compose.ui.tooling)
             }
         }
 
         named("desktopTest") {
             dependencies {
-                implementation(compose.desktop.currentOs)
+                implementation(libs.compose.ui)
+                implementation(libs.compose.foundation)
+                implementation(libs.compose.material)
             }
         }
 
