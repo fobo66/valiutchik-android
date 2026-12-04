@@ -29,11 +29,12 @@ import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -186,8 +187,14 @@ internal fun SeekBarPreference(
     steps: Int = 0,
     onValueChange: (Float) -> Unit
 ) {
-    val currentValue = remember(value) { mutableFloatStateOf(value) }
-
+    val sliderState = rememberSliderState(
+        value = value,
+        steps = steps,
+        trackRange = valueRange
+    )
+    SideEffect(value) {
+        sliderState.value = value
+    }
     TextPreference(
         title = title,
         modifier = modifier,
@@ -196,12 +203,10 @@ internal fun SeekBarPreference(
         summary = {
             SeekbarPreferenceSummary(
                 enabled = enabled,
-                sliderValue = currentValue.floatValue,
-                valueRepresentation = { it.roundToInt().toString() },
-                onValueChange = { currentValue.floatValue = it },
-                onValueChangeEnd = { onValueChange(currentValue.floatValue) },
-                valueRange = valueRange,
-                steps = steps
+                sliderState = sliderState,
+                valueRepresentation = { sliderState.value.roundToInt().toString() },
+                onValueChange = { sliderState.value = it },
+                onValueChangeEnd = { onValueChange(sliderState.value) },
             )
         }
     )
@@ -209,28 +214,22 @@ internal fun SeekBarPreference(
 
 @Composable
 private fun SeekbarPreferenceSummary(
-    sliderValue: Float,
+    sliderState: SliderState,
     onValueChange: (Float) -> Unit,
     onValueChangeEnd: () -> Unit,
-    valueRepresentation: (Float) -> String,
+    valueRepresentation: () -> String,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    valueRange: ClosedFloatingPointRange<Float> = 0f..1f,
-    steps: Int = 0
 ) {
     Column(modifier = modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = valueRepresentation(sliderValue),
+                text = valueRepresentation(),
                 modifier = Modifier.width(24.dp)
             )
             Spacer(modifier = Modifier.width(16.dp))
             Slider(
-                state = rememberSliderState(
-                    value = sliderValue,
-                    steps = steps,
-                    trackRange = valueRange
-                ),
+                state = sliderState,
                 onValueChange = onValueChange,
                 modifier = Modifier.testTag(TAG_SLIDER),
                 enabled = enabled,
