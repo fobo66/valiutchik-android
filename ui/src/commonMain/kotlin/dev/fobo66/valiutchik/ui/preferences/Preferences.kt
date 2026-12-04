@@ -17,7 +17,6 @@
 package dev.fobo66.valiutchik.ui.preferences
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -27,21 +26,19 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.BasicAlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ListItem
-import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -53,28 +50,24 @@ import kotlin.math.roundToInt
 @Composable
 fun TextPreference(
     title: @Composable () -> Unit,
+    onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    onClick: (() -> Unit)? = null,
     summary: @Composable (() -> Unit)? = null,
     summaryProvider: () -> String = { "" },
     trailing: @Composable (() -> Unit)? = null
 ) {
     ListItem(
-        headlineContent = title,
-        supportingContent =
-            summary ?: {
-                Text(
-                    text = summaryProvider()
-                )
-            },
-        modifier =
-            modifier.clickable(onClick = {
-                if (enabled) {
-                    onClick?.invoke()
-                }
-            }),
-        trailingContent = trailing
+        modifier = modifier,
+        trailingContent = trailing,
+        supportingContent = summary ?: {
+            Text(
+                text = summaryProvider()
+            )
+        },
+        enabled = enabled,
+        onClick = onClick,
+        content = title
     )
 }
 
@@ -87,7 +80,7 @@ fun ListPreference(
     enabled: Boolean = true,
     onValueChange: (String) -> Unit
 ) {
-    val (isDialogShown, showDialog) = remember { mutableStateOf(false) }
+    val [isDialogShown, showDialog] = remember { mutableStateOf(false) }
     val summaryValue = remember(entries, value) {
         entries.preferenceEntries.find { it.value == value }?.key
             ?: entries.preferenceEntries.firstOrNull()?.key.orEmpty()
@@ -116,7 +109,6 @@ fun ListPreference(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ListPreferenceDialog(
     onDismiss: () -> Unit,
@@ -140,43 +132,37 @@ private fun ListPreferenceDialog(
                 title()
             }
             LazyColumn(contentPadding = PaddingValues(top = 16.dp)) {
-                items(items = entries.preferenceEntries) { current ->
+                items(items = entries.preferenceEntries) { (val key, val entryValue = value) ->
                     ListItem(
-                        headlineContent = {
-                            Text(
-                                text = current.key
-                            )
+                        modifier = Modifier.semantics {
+                            stateDescription = key
                         },
                         leadingContent = {
                             RadioButton(
-                                selected = value == current.value,
+                                selected = value == entryValue,
                                 modifier =
                                     Modifier.semantics {
-                                        stateDescription = current.key
+                                        stateDescription = key
                                     },
                                 onClick = {
-                                    if (value != current.value) {
-                                        onValueChange(current.value)
+                                    if (value != entryValue) {
+                                        onValueChange(entryValue)
                                         onDismiss()
                                     }
                                 }
                             )
                         },
-                        colors =
-                            ListItemDefaults.colors(
-                                containerColor = Color.Transparent
-                            ),
-                        modifier =
-                            Modifier
-                                .clickable(onClick = {
-                                    if (value != current.value) {
-                                        onValueChange(current.value)
-                                        onDismiss()
-                                    }
-                                })
-                                .semantics {
-                                    stateDescription = current.key
-                                }
+                        onClick = {
+                            if (value != entryValue) {
+                                onValueChange(entryValue)
+                                onDismiss()
+                            }
+                        },
+                        content = {
+                            Text(
+                                text = key
+                            )
+                        }
                     )
                 }
             }
@@ -200,6 +186,7 @@ internal fun SeekBarPreference(
         title = title,
         modifier = modifier,
         enabled = enabled,
+        onClick = {},
         summary = {
             SeekbarPreferenceSummary(
                 enabled = enabled,
@@ -233,13 +220,15 @@ private fun SeekbarPreferenceSummary(
             )
             Spacer(modifier = Modifier.width(16.dp))
             Slider(
-                enabled = enabled,
-                value = sliderValue,
+                state = rememberSliderState(
+                    value = sliderValue,
+                    steps = steps,
+                    trackRange = valueRange
+                ),
                 onValueChange = onValueChange,
-                valueRange = valueRange,
-                steps = steps,
-                onValueChangeFinished = onValueChangeEnd,
-                modifier = Modifier.testTag(TAG_SLIDER)
+                modifier = Modifier.testTag(TAG_SLIDER),
+                enabled = enabled,
+                onValueChangeFinished = onValueChangeEnd
             )
         }
     }
