@@ -1,5 +1,5 @@
 /*
- *    Copyright 2025 Andrey Mukamolov
+ *    Copyright 2026 Andrey Mukamolov
  *
  *    Licensed under the Apache License, Version 2.0 (the "License");
  *    you may not use this file except in compliance with the License.
@@ -17,7 +17,6 @@
 package dev.fobo66.valiutchik.ui.theme
 
 import android.os.Build
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.expressiveLightColorScheme
@@ -25,7 +24,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal actual fun resolveSeedColor(isDark: Boolean, isDynamic: Boolean): Color {
     val dynamicColor = isDynamic && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
