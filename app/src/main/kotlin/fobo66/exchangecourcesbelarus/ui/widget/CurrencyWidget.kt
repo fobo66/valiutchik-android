@@ -39,7 +39,6 @@ import fobo66.exchangecourcesbelarus.R
 import fobo66.exchangecourcesbelarus.ui.MainActivity
 import fobo66.valiutchik.domain.entities.BestCurrencyRate
 import fobo66.valiutchik.domain.usecases.ForceRefreshExchangeRates
-import fobo66.valiutchik.domain.usecases.LoadExchangeRates
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -51,23 +50,16 @@ import org.koin.core.component.inject
 class CurrencyWidget :
     GlanceAppWidget(),
     KoinComponent {
-    private val loadExchangeRates: LoadExchangeRates by inject()
     private val refreshExchangeRates: ForceRefreshExchangeRates by inject()
 
     override val sizeMode: SizeMode
         get() = SizeMode.Exact
 
     override suspend fun provideGlance(context: Context, id: GlanceId): Nothing {
-        val ratesState =
-            loadExchangeRates()
-                .map { it.toImmutableList() }
-
         provideContent {
             val scope = rememberCoroutineScope()
-            val rates by ratesState
-                .collectAsState(
-                    initial = persistentListOf()
-                )
+            val rates by context.widgetStateStore.data.map { it.rates.toImmutableList() }
+                .collectAsState(persistentListOf())
 
             ValiutchikWidgetTheme {
                 CurrencyWidgetContent(
@@ -84,15 +76,10 @@ class CurrencyWidget :
     }
 
     override suspend fun providePreview(context: Context, widgetCategory: Int) {
-        val ratesState =
-            loadExchangeRates()
-                .map { it.toImmutableList() }
-
         provideContent {
             ValiutchikWidgetTheme {
-                val rates by ratesState.collectAsState(initial = persistentListOf())
                 CurrencyWidgetContent(
-                    rates = rates,
+                    rates = persistentListOf(),
                     onTitleBarActionClick = {}
                 )
             }
