@@ -16,22 +16,21 @@
 
 package dev.fobo66.valiutchik.ui.preferences
 
-import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.BasicAlertDialog
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ListItem
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ProvideTextStyle
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableFloatStateOf
@@ -46,6 +45,9 @@ import androidx.compose.ui.unit.dp
 import dev.fobo66.valiutchik.ui.TAG_SLIDER
 import dev.fobo66.valiutchik.ui.entities.ListPreferenceEntries
 import kotlin.math.roundToInt
+import org.jetbrains.compose.resources.stringResource
+import valiutchik.ui.generated.resources.Res
+import valiutchik.ui.generated.resources.action_cancel
 
 @Composable
 fun TextPreference(
@@ -118,56 +120,60 @@ private fun ListPreferenceDialog(
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    BasicAlertDialog(onDismissRequest = onDismiss) {
-        Column(
-            modifier =
-                modifier
-                    .background(
-                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                        shape = MaterialTheme.shapes.large
-                    )
-                    .padding(24.dp)
-        ) {
-            ProvideTextStyle(MaterialTheme.typography.headlineSmall) {
-                title()
+    AlertDialog(
+        modifier = modifier,
+        onDismissRequest = onDismiss,
+        title = title,
+        confirmButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(Res.string.action_cancel))
             }
-            LazyColumn(contentPadding = PaddingValues(top = 16.dp)) {
-                items(items = entries.preferenceEntries) { (val key, val entryValue = value) ->
-                    ListItem(
-                        modifier = Modifier.semantics {
-                            stateDescription = key
-                        },
-                        leadingContent = {
-                            RadioButton(
-                                selected = value == entryValue,
-                                modifier =
-                                    Modifier.semantics {
-                                        stateDescription = key
-                                    },
-                                onClick = {
-                                    if (value != entryValue) {
-                                        onValueChange(entryValue)
-                                        onDismiss()
+        },
+        text = {
+            Column {
+                LazyColumn(
+                    contentPadding = ListItemDefaults.ContentPadding,
+                    verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)
+                ) {
+                    itemsIndexed(items = entries.preferenceEntries) { index, (val key, val entryValue = value) ->
+                        SegmentedListItem(
+                            modifier = Modifier.semantics {
+                                stateDescription = key
+                            },
+                            shapes = ListItemDefaults.segmentedShapes(
+                                index,
+                                entries.preferenceEntries.size
+                            ),
+                            leadingContent = {
+                                RadioButton(
+                                    selected = value == entryValue,
+                                    modifier =
+                                        Modifier.semantics {
+                                            stateDescription = key
+                                        },
+                                    onClick = {
+                                        if (value != entryValue) {
+                                            onValueChange(entryValue)
+                                            onDismiss()
+                                        }
                                     }
+                                )
+                            },
+                            onClick = {
+                                if (value != entryValue) {
+                                    onValueChange(entryValue)
+                                    onDismiss()
                                 }
-                            )
-                        },
-                        onClick = {
-                            if (value != entryValue) {
-                                onValueChange(entryValue)
-                                onDismiss()
-                            }
-                        },
-                        content = {
+                            }) {
                             Text(
                                 text = key
                             )
                         }
-                    )
+                    }
                 }
             }
         }
-    }
+    )
 }
 
 @Composable
