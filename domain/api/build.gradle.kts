@@ -16,6 +16,7 @@
 
 plugins {
     id("buildlogic.library-conventions")
+    alias(libs.plugins.kotlin.serialization)
 }
 
 kotlin {
@@ -32,6 +33,7 @@ kotlin {
                 implementation(libs.kotlinx.coroutines.core)
                 implementation(libs.kotlinx.datetime)
                 implementation(libs.compose.stable.marker)
+                implementation(libs.kotlinx.serialization)
             }
         }
     }

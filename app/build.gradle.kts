@@ -22,6 +22,7 @@ plugins {
     alias(libs.plugins.koin.compiler)
     alias(libs.plugins.ksp)
     alias(libs.plugins.metro)
+    alias(libs.plugins.kotlin.serialization)
     id("buildlogic.common-conventions")
     id("buildlogic.android-conventions")
 }
@@ -99,6 +100,7 @@ dependencies {
     ksp(libs.androidx.appfunctions.compiler)
     implementation(libs.androidx.startup)
     implementation(libs.androidx.core)
+    implementation(libs.androidx.datastore.proto)
     implementation(libs.androidx.splashscreen)
     implementation(libs.androidx.tracing)
     implementation(libs.androidx.window)
@@ -109,6 +111,7 @@ dependencies {
 
     // compose
     implementation(libs.circuit.runtime)
+    implementation(libs.circuit.foundation)
     implementation(libs.compose.ui)
     implementation(libs.compose.xr)
     implementation(libs.compose.material)
@@ -126,6 +129,7 @@ dependencies {
     implementation(libs.koin.android)
     implementation(libs.koin.compose)
     implementation(libs.koin.viewmodel)
+    implementation(libs.kotlinx.serialization)
     implementation(libs.koin.work)
     implementation(libs.metrox.android)
     implementation(libs.metrox.viewmodel.compose)

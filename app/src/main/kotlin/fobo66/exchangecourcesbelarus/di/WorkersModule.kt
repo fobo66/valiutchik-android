@@ -29,7 +29,7 @@ import org.koin.dsl.module
 val workersModule = module {
     single { WorkManager.getInstance(androidContext()) }
     single<RatesInteractor> { RatesInteractorWorkManagerImpl(get(), get(), get()) }
-    worker { RatesRefreshWorker(get(), get(), androidContext(), get()) }
+    worker { RatesRefreshWorker(get(), get(), get(), androidContext(), get()) }
     worker { CleanupWorker(get(), androidContext(), get()) }
     worker { DataRefreshWorker(get(), androidContext(), get()) }
 }
