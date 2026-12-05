@@ -44,12 +44,9 @@ import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
-class CurrencyWidget :
-    GlanceAppWidget(),
-    KoinComponent {
+class CurrencyWidget : GlanceAppWidget() {
     private val refreshExchangeRates: ForceRefreshExchangeRates by inject()
 
     override val sizeMode: SizeMode
