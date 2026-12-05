@@ -14,17 +14,41 @@
  *    limitations under the License.
  */
 
-package fobo66.valiutchik.api.di
+package dev.fobo66.valiutchik.desktop.di
 
 import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Binds
 import dev.zacsweers.metro.DependencyGraph
 import dev.zacsweers.metro.Provides
+import dev.zacsweers.metrox.viewmodel.MetroViewModelFactory
+import dev.zacsweers.metrox.viewmodel.ViewModelGraph
+import fobo66.valiutchik.api.di.CredentialsModule
+import fobo66.valiutchik.core.di.DesktopThirdPartyModule
+import fobo66.valiutchik.core.model.datasource.UriDataSource
+import fobo66.valiutchik.core.model.datasource.UriDataSourceExternalImpl
+import fobo66.valiutchik.domain.usecases.RatesInteractor
+import fobo66.valiutchik.domain.usecases.RatesInteractorImpl
 import java.util.concurrent.Executors
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.asCoroutineDispatcher
 
-@DependencyGraph(AppScope::class)
-interface DesktopDispatchersModule : DispatchersModule {
+@DependencyGraph(
+    AppScope::class,
+    bindingContainers = [CredentialsModule::class, DesktopThirdPartyModule::class]
+)
+interface AppGraph : ViewModelGraph {
+
+    val metroVmf: MetroViewModelFactory
+
+    val ratesInteractor: RatesInteractor
+    val uriDataSource: UriDataSource
+
+    @Binds
+    val RatesInteractorImpl.bind: RatesInteractor
+
+    @Binds
+    val UriDataSourceExternalImpl.bind: UriDataSource
+
     @Provides
     fun provideDispatcher(): CoroutineDispatcher =
         Executors.newVirtualThreadPerTaskExecutor().asCoroutineDispatcher()

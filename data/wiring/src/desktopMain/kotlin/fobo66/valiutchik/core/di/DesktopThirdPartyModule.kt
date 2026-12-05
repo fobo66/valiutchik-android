@@ -23,15 +23,15 @@ import app.cash.sqldelight.async.coroutines.synchronous
 import app.cash.sqldelight.driver.jdbc.sqlite.JdbcSqliteDriver
 import dev.fobo66.valiutchik.core.db.Database
 import dev.zacsweers.metro.AppScope
-import dev.zacsweers.metro.DependencyGraph
+import dev.zacsweers.metro.BindingContainer
 import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.SingleIn
 import java.io.File
 import java.util.Properties
 import okio.Path.Companion.toPath
 
-@DependencyGraph(AppScope::class)
-interface DesktopThirdPartyModule : ThirdPartyModule {
+@BindingContainer
+object DesktopThirdPartyModule {
     @Provides
     @SingleIn(AppScope::class)
     fun provideDatabase(): Database {

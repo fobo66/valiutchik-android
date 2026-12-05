@@ -25,13 +25,11 @@ import io.github.aakira.napier.Napier
 import kotlinx.io.IOException
 import kotlinx.io.Source
 import kotlinx.io.readString
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerializationException
 
 @ContributesBinding(AppScope::class)
 @Inject
 class LicensesDataSourceImpl : LicensesDataSource {
-    @OptIn(ExperimentalSerializationApi::class)
     override fun decodeLicenses(jsonSource: Source): List<Library>? = try {
         Libs.Builder()
             .withJson(jsonSource.readString())
