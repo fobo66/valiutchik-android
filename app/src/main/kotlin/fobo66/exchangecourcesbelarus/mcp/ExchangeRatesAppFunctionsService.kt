@@ -21,7 +21,7 @@ import androidx.annotation.RequiresApi
 import androidx.appfunctions.AppFunctionDeclaration
 import androidx.appfunctions.AppFunctionService
 import androidx.appfunctions.AppFunctionServiceEntryPoint
-import fobo66.exchangecourcesbelarus.ui.widget.widgetStateStore
+import fobo66.exchangecourcesbelarus.entity.appStateStore
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
@@ -40,7 +40,7 @@ abstract class ExchangeRatesAppFunctionsService : AppFunctionService() {
      */
     @AppFunctionDeclaration(isDescribedByKDoc = true)
     suspend fun loadExchangeRateForCurrency(currency: String): String? {
-        val rate = context.widgetStateStore.data
+        val rate = context.appStateStore.data
             .map { rates -> rates.firstOrNull { it.currencyName == currency } }
             .first()
 

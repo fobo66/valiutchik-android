@@ -14,7 +14,7 @@
  *    limitations under the License.
  */
 
-package fobo66.exchangecourcesbelarus.ui.widget
+package fobo66.exchangecourcesbelarus.entity
 
 import android.content.Context
 import androidx.datastore.core.CorruptionException
@@ -28,23 +28,26 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 
-object WidgetStateSerializer : Serializer<WidgetState> {
+object RatesStateSerializer : Serializer<RatesState> {
 
-    override suspend fun readFrom(input: InputStream): WidgetState = try {
-        Json.decodeFromString(WidgetState.serializer(), input.readBytes().decodeToString())
+    override suspend fun readFrom(input: InputStream): RatesState = try {
+        Json.decodeFromString(RatesState.serializer(), input.readBytes().decodeToString())
     } catch (serialization: SerializationException) {
         throw CorruptionException("Unable to read Settings", serialization)
     }
 
-    override suspend fun writeTo(t: WidgetState, output: OutputStream) {
-        output.write(Json.encodeToString(WidgetState.serializer(), t).encodeToByteArray())
+    override suspend fun writeTo(t: RatesState, output: OutputStream) {
+        output.write(Json.encodeToString(RatesState.serializer(), t).encodeToByteArray())
     }
 
-    override val defaultValue: WidgetState
-        get() = WidgetState(persistentListOf())
+    override val defaultValue: RatesState
+        get() = RatesState(persistentListOf())
 }
 
-val Context.widgetStateStore by dataStore("valiutchik_widget_state.json", WidgetStateSerializer)
+val Context.appStateStore by dataStore("valiutchik_widget_state.json", RatesStateSerializer)
 
+/**
+ * Android app-specific state to present in the environments where the proper dependency injection is not yet possible
+ */
 @Serializable
-data class WidgetState(val rates: List<BestCurrencyRate>)
+data class RatesState(val rates: List<BestCurrencyRate>)

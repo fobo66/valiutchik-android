@@ -36,6 +36,7 @@ import dev.fobo66.valiutchik.android.widget.PreviewLargeWidget
 import dev.fobo66.valiutchik.android.widget.PreviewMediumWidget
 import dev.fobo66.valiutchik.android.widget.PreviewSmallWidget
 import fobo66.exchangecourcesbelarus.R
+import fobo66.exchangecourcesbelarus.entity.appStateStore
 import fobo66.exchangecourcesbelarus.ui.MainActivity
 import fobo66.valiutchik.domain.entities.BestCurrencyRate
 import fobo66.valiutchik.domain.usecases.ForceRefreshExchangeRates
@@ -55,7 +56,7 @@ class CurrencyWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId): Nothing {
         provideContent {
             val scope = rememberCoroutineScope()
-            val rates by context.widgetStateStore.data.map { it.rates.toImmutableList() }
+            val rates by context.appStateStore.data.map { it.rates.toImmutableList() }
                 .collectAsState(persistentListOf())
 
             ValiutchikWidgetTheme {
