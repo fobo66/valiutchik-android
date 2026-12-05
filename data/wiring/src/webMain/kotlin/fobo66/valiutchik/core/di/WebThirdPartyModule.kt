@@ -24,13 +24,13 @@ import com.eygraber.sqldelight.androidx.driver.AndroidxSqliteDriver
 import com.eygraber.sqldelight.androidx.driver.opfs.androidxSqliteOpfsDriver
 import dev.fobo66.valiutchik.core.db.Database
 import dev.zacsweers.metro.AppScope
-import dev.zacsweers.metro.DependencyGraph
+import dev.zacsweers.metro.BindingContainer
 import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.SingleIn
 import okio.FileSystem
 
-@DependencyGraph(AppScope::class)
-interface WebThirdPartyModule : ThirdPartyModule {
+@BindingContainer
+object WebThirdPartyModule {
     @Provides
     @SingleIn(AppScope::class)
     fun provideDatabase(): Database {
