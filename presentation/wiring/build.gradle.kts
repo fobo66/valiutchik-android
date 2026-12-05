@@ -22,6 +22,7 @@ plugins {
     id("buildlogic.library-conventions")
     alias(libs.plugins.android.lint)
     alias(libs.plugins.koin.compiler)
+    alias(libs.plugins.metro)
 }
 
 kotlin {
@@ -40,10 +41,12 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
-                implementation(project(":domain:api"))
-                implementation(project(":presentation:impl"))
+                api(project(":domain:api"))
+                api(project(":presentation:api"))
+                api(project(":presentation:impl"))
                 implementation(libs.koin.core)
                 implementation(libs.koin.viewmodel)
+                implementation(libs.metrox.viewmodel)
             }
         }
 

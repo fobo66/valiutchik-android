@@ -16,32 +16,29 @@
 
 package dev.fobo66.valiutchik.ui.preferences
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.BasicAlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -49,32 +46,31 @@ import androidx.compose.ui.unit.dp
 import dev.fobo66.valiutchik.ui.TAG_SLIDER
 import dev.fobo66.valiutchik.ui.entities.ListPreferenceEntries
 import kotlin.math.roundToInt
+import org.jetbrains.compose.resources.stringResource
+import valiutchik.ui.generated.resources.Res
+import valiutchik.ui.generated.resources.action_cancel
 
 @Composable
 fun TextPreference(
     title: @Composable () -> Unit,
+    onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    onClick: (() -> Unit)? = null,
     summary: @Composable (() -> Unit)? = null,
     summaryProvider: () -> String = { "" },
     trailing: @Composable (() -> Unit)? = null
 ) {
     ListItem(
-        headlineContent = title,
-        supportingContent =
-            summary ?: {
-                Text(
-                    text = summaryProvider()
-                )
-            },
-        modifier =
-            modifier.clickable(onClick = {
-                if (enabled) {
-                    onClick?.invoke()
-                }
-            }),
-        trailingContent = trailing
+        modifier = modifier,
+        trailingContent = trailing,
+        supportingContent = summary ?: {
+            Text(
+                text = summaryProvider()
+            )
+        },
+        enabled = enabled,
+        onClick = onClick,
+        content = title
     )
 }
 
@@ -87,7 +83,7 @@ fun ListPreference(
     enabled: Boolean = true,
     onValueChange: (String) -> Unit
 ) {
-    val (isDialogShown, showDialog) = remember { mutableStateOf(false) }
+    val [isDialogShown, showDialog] = remember { mutableStateOf(false) }
     val summaryValue = remember(entries, value) {
         entries.preferenceEntries.find { it.value == value }?.key
             ?: entries.preferenceEntries.firstOrNull()?.key.orEmpty()
@@ -116,7 +112,6 @@ fun ListPreference(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ListPreferenceDialog(
     onDismiss: () -> Unit,
@@ -126,62 +121,60 @@ private fun ListPreferenceDialog(
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    BasicAlertDialog(onDismissRequest = onDismiss) {
-        Column(
-            modifier =
-                modifier
-                    .background(
-                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                        shape = MaterialTheme.shapes.large
-                    )
-                    .padding(24.dp)
-        ) {
-            ProvideTextStyle(MaterialTheme.typography.headlineSmall) {
-                title()
+    AlertDialog(
+        modifier = modifier,
+        onDismissRequest = onDismiss,
+        title = title,
+        confirmButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(Res.string.action_cancel))
             }
-            LazyColumn(contentPadding = PaddingValues(top = 16.dp)) {
-                items(items = entries.preferenceEntries) { current ->
-                    ListItem(
-                        headlineContent = {
-                            Text(
-                                text = current.key
-                            )
-                        },
-                        leadingContent = {
-                            RadioButton(
-                                selected = value == current.value,
-                                modifier =
-                                    Modifier.semantics {
-                                        stateDescription = current.key
-                                    },
-                                onClick = {
-                                    if (value != current.value) {
-                                        onValueChange(current.value)
-                                        onDismiss()
-                                    }
-                                }
-                            )
-                        },
-                        colors =
-                            ListItemDefaults.colors(
-                                containerColor = Color.Transparent
+        },
+        text = {
+            Column {
+                LazyColumn(
+                    contentPadding = ListItemDefaults.ContentPadding,
+                    verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)
+                ) {
+                    itemsIndexed(items = entries.preferenceEntries) { index, (val key, val entryValue = value) ->
+                        SegmentedListItem(
+                            modifier = Modifier.semantics {
+                                stateDescription = key
+                            },
+                            shapes = ListItemDefaults.segmentedShapes(
+                                index,
+                                entries.preferenceEntries.size
                             ),
-                        modifier =
-                            Modifier
-                                .clickable(onClick = {
-                                    if (value != current.value) {
-                                        onValueChange(current.value)
-                                        onDismiss()
+                            leadingContent = {
+                                RadioButton(
+                                    selected = value == entryValue,
+                                    modifier =
+                                        Modifier.semantics {
+                                            stateDescription = key
+                                        },
+                                    onClick = {
+                                        if (value != entryValue) {
+                                            onValueChange(entryValue)
+                                            onDismiss()
+                                        }
                                     }
-                                })
-                                .semantics {
-                                    stateDescription = current.key
+                                )
+                            },
+                            onClick = {
+                                if (value != entryValue) {
+                                    onValueChange(entryValue)
+                                    onDismiss()
                                 }
-                    )
+                            }) {
+                            Text(
+                                text = key
+                            )
+                        }
+                    }
                 }
             }
         }
-    }
+    )
 }
 
 @Composable
@@ -194,21 +187,26 @@ internal fun SeekBarPreference(
     steps: Int = 0,
     onValueChange: (Float) -> Unit
 ) {
-    val currentValue = remember(value) { mutableFloatStateOf(value) }
-
+    val sliderState = rememberSliderState(
+        value = value,
+        steps = steps,
+        trackRange = valueRange
+    )
+    SideEffect(value) {
+        sliderState.value = value
+    }
     TextPreference(
         title = title,
         modifier = modifier,
         enabled = enabled,
+        onClick = {},
         summary = {
             SeekbarPreferenceSummary(
                 enabled = enabled,
-                sliderValue = currentValue.floatValue,
-                valueRepresentation = { it.roundToInt().toString() },
-                onValueChange = { currentValue.floatValue = it },
-                onValueChangeEnd = { onValueChange(currentValue.floatValue) },
-                valueRange = valueRange,
-                steps = steps
+                sliderState = sliderState,
+                valueRepresentation = { sliderState.value.roundToInt().toString() },
+                onValueChange = { sliderState.value = it },
+                onValueChangeEnd = { onValueChange(sliderState.value) },
             )
         }
     )
@@ -216,30 +214,26 @@ internal fun SeekBarPreference(
 
 @Composable
 private fun SeekbarPreferenceSummary(
-    sliderValue: Float,
+    sliderState: SliderState,
     onValueChange: (Float) -> Unit,
     onValueChangeEnd: () -> Unit,
-    valueRepresentation: (Float) -> String,
+    valueRepresentation: () -> String,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    valueRange: ClosedFloatingPointRange<Float> = 0f..1f,
-    steps: Int = 0
 ) {
     Column(modifier = modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
-                text = valueRepresentation(sliderValue),
+                text = valueRepresentation(),
                 modifier = Modifier.width(24.dp)
             )
             Spacer(modifier = Modifier.width(16.dp))
             Slider(
-                enabled = enabled,
-                value = sliderValue,
+                state = sliderState,
                 onValueChange = onValueChange,
-                valueRange = valueRange,
-                steps = steps,
-                onValueChangeFinished = onValueChangeEnd,
-                modifier = Modifier.testTag(TAG_SLIDER)
+                modifier = Modifier.testTag(TAG_SLIDER),
+                enabled = enabled,
+                onValueChangeFinished = onValueChangeEnd
             )
         }
     }

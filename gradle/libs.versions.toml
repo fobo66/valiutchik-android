@@ -5,7 +5,7 @@ androidxActivity = "1.13.0"
 androidxAnnotations = "1.11.0"
 androidxAppFunctions = "1.0.0"
 androidxBenchmark = "1.5.0"
-androidxCore = "1.19.1"
+androidxCore = "1.20.0-rc01"
 androidxCollection = "1.7.0"
 androidxDatastore = "1.3.0"
 androidxGlance = "1.2.0"
@@ -21,6 +21,7 @@ androidxTestUiAutomator = "2.4.1"
 androidxTracing = "2.0.5"
 androidxWindow = "1.5.1"
 baselineProfilePlugin = "1.5.0"
+circuit = "0.40.0"
 compose = "1.13.1"
 composeMultiplatform = "1.13.0"
 composeMultiplatformAdaptive = "1.3.0"
@@ -48,6 +49,7 @@ ktor = "3.6.2"
 leakCanary = "3.0-alpha-9"
 logback = "1.6.8"
 materialKolor = "5.0.1"
+metro = "1.6.1"
 napier = "2.7.1"
 normalizer = "1.4.0"
 profileinstallerVersion = "1.4.1"
@@ -77,6 +79,7 @@ androidx-collection = { module = "androidx.collection:collection", version.ref =
 androidx-core = { module = "androidx.core:core", version.ref = "androidxCore" }
 androidx-datastore-core = { module = "androidx.datastore:datastore-preferences-core", version.ref = "androidxDatastore" }
 androidx-datastore = { module = "androidx.datastore:datastore-preferences", version.ref = "androidxDatastore" }
+androidx-datastore-proto = { module = "androidx.datastore:datastore", version.ref = "androidxDatastore" }
 androidx-glance = { module = "androidx.glance:glance", version.ref = "androidxGlance" }
 androidx-glance-appwidget = { module = "androidx.glance:glance-appwidget", version.ref = "androidxGlance" }
 androidx-glance-appwidget-test = { module = "androidx.glance:glance-appwidget-testing", version.ref = "androidxGlance" }
@@ -101,6 +104,9 @@ androidx-test-runner = { group = "androidx.test", name = "runner", version.ref =
 androidx-test-uiautomator = { group = "androidx.test.uiautomator", name = "uiautomator", version.ref = "androidxTestUiAutomator" }
 androidx-tracing = { module = "androidx.tracing:tracing", version.ref = "androidxTracing" }
 androidx-window = { module = "androidx.window:window", version.ref = "androidxWindow" }
+circuit-adaptive = { group = "com.slack.circuit", name = "circuitx-adaptive", version.ref = "circuit" }
+circuit-foundation = { group = "com.slack.circuit", name = "circuit-foundation", version.ref = "circuit" }
+circuit-runtime = { group = "com.slack.circuit", name = "circuit-runtime", version.ref = "circuit" }
 compose-foundation = { group = "org.jetbrains.compose.foundation", name = "foundation", version.ref = "composeMultiplatform" }
 compose-material = { group = "org.jetbrains.compose.material3", name = "material3", version.ref = "composeMultiplatformMaterial" }
 compose-material-adaptive = { group = "org.jetbrains.compose.material3.adaptive", name = "adaptive", version.ref = "composeMultiplatformAdaptive" }
@@ -155,6 +161,9 @@ ktor-serialization = { group = "io.ktor", name = "ktor-serialization-kotlinx-jso
 leakcanary = { module = "com.squareup.leakcanary:leakcanary-android", version.ref = "leakCanary" }
 logback = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
 materialKolor = { module = "com.materialkolor:material-kolor", version.ref = "materialKolor" }
+metrox-android = { module = "dev.zacsweers.metro:metrox-android", version.ref = "metro" }
+metrox-viewmodel = { module = "dev.zacsweers.metro:metrox-viewmodel", version.ref = "metro" }
+metrox-viewmodel-compose = { module = "dev.zacsweers.metro:metrox-viewmodel-compose", version.ref = "metro" }
 napier = { module = "io.github.aakira:napier", version.ref = "napier" }
 profileinstaller = { module = "androidx.profileinstaller:profileinstaller", version.ref = "profileinstallerVersion" }
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
@@ -191,5 +200,6 @@ kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", versi
 kotlinter = { id = "org.jmailen.kotlinter", version.ref = "kotlinter" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 licenses = { id = "com.mikepenz.aboutlibraries.plugin", version.ref = "aboutLibraries" }
+metro = { id = "dev.zacsweers.metro", version.ref = "metro" }
 robolectric-junit5 = { id = "tech.apter.junit5.jupiter.robolectric-extension-gradle-plugin", version.ref = "robolectricJunit5" }
 sqlidelight = { id = "app.cash.sqldelight", version.ref = "sqldelight" }

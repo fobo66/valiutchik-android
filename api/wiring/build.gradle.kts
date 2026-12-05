@@ -19,6 +19,7 @@ plugins {
     id("buildlogic.secrets-conventions")
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.koin.compiler)
+    alias(libs.plugins.metro)
 }
 
 kotlin {
@@ -29,7 +30,8 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
-                implementation(project(":api:impl"))
+                api(project(":api:api"))
+                api(project(":api:impl"))
 
                 implementation(libs.koin.core)
 

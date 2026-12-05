@@ -19,16 +19,22 @@ package fobo66.exchangecourcesbelarus.work
 import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Assisted
+import dev.zacsweers.metro.AssistedFactory
+import dev.zacsweers.metro.AssistedInject
+import dev.zacsweers.metro.ContributesIntoMap
 import fobo66.valiutchik.domain.entities.RefreshException
 import fobo66.valiutchik.domain.usecases.RefreshData
 import io.github.aakira.napier.Napier
 import kotlin.time.measureTime
 
+@AssistedInject
 class DataRefreshWorker(
     private val refreshData: RefreshData,
-    appContext: Context,
-    params: WorkerParameters
-) : CoroutineWorker(appContext, params) {
+    @Assisted context: Context,
+    @Assisted workerParameters: WorkerParameters
+) : CoroutineWorker(context, workerParameters) {
     override suspend fun doWork(): Result = try {
         val refreshTime = measureTime {
             refreshData()
@@ -41,5 +47,12 @@ class DataRefreshWorker(
     } catch (e: RefreshException) {
         Napier.e("Data refresh failed", e)
         Result.failure()
+    }
+
+    @AssistedFactory
+    @ContributesIntoMap(AppScope::class)
+    @WorkerFactoryKey(DataRefreshWorker::class)
+    interface Factory : ListenableWorkerFactory {
+        override fun create(context: Context, workerParameters: WorkerParameters): DataRefreshWorker
     }
 }

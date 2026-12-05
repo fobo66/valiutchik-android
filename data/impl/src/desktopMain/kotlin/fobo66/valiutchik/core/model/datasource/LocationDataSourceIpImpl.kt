@@ -14,13 +14,19 @@
  *    limitations under the License.
  */
 
-package fobo66.exchangecourcesbelarus.di
+package fobo66.valiutchik.core.model.datasource
 
-import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.Dispatchers
-import org.koin.dsl.module
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.Inject
+import fobo66.valiutchik.core.entities.Location
 
-val dispatchersModule = module {
-    @Suppress("InjectDispatcher") // duh
-    single<CoroutineDispatcher> { Dispatchers.IO }
+@Inject
+@ContributesBinding(AppScope::class)
+class LocationDataSourceIpImpl : LocationDataSource {
+    override suspend fun resolveLocation(): Location = Location(
+        latitude = UNKNOWN_COORDINATE,
+        longitude = UNKNOWN_COORDINATE,
+        ipAddress = IP_GEOLOCATION_REQUESTED
+    )
 }

@@ -16,14 +16,15 @@
 
 package fobo66.exchangecourcesbelarus.work
 
-import androidx.work.Constraints
 import androidx.work.ExistingPeriodicWorkPolicy
-import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkInfo
 import androidx.work.WorkManager
 import androidx.work.workDataOf
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.Inject
 import fobo66.valiutchik.domain.entities.BestCurrencyRate
 import fobo66.valiutchik.domain.usecases.LoadExchangeRates
 import fobo66.valiutchik.domain.usecases.LoadUpdateIntervalPreference
@@ -34,11 +35,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
-private const val WORK_TAG_REFRESH = "valiutchik-refresh"
-private const val WORK_RATES_REFRESH = "backgroundRefresh"
-private const val WORK_DATA_REFRESH = "backgroundDataRefresh"
-private const val WORK_CLEANUP = "cleanup"
-
+@Inject
+@ContributesBinding(AppScope::class)
 class RatesInteractorWorkManagerImpl(
     private val workManager: WorkManager,
     private val loadUpdateIntervalPreference: LoadUpdateIntervalPreference,
@@ -60,11 +58,7 @@ class RatesInteractorWorkManagerImpl(
             .map { it.roundToLong() }
             .first()
 
-        val constraints = Constraints
-            .Builder()
-            .setRequiresBatteryNotLow(true)
-            .setRequiredNetworkType(NetworkType.NOT_ROAMING)
-            .build()
+        val constraints = buildConstraints()
 
         val periodicRatesRefresh =
             PeriodicWorkRequestBuilder<RatesRefreshWorker>(updateIntervalHours, TimeUnit.HOURS)
@@ -73,12 +67,7 @@ class RatesInteractorWorkManagerImpl(
                 .setInputData(workDataOf(WORKER_ARG_LOCATION_AVAILABLE to isLocationAvailable))
                 .build()
 
-        val ratesRefreshRequest =
-            OneTimeWorkRequestBuilder<RatesRefreshWorker>()
-                .setConstraints(constraints)
-                .setInputData(workDataOf(WORKER_ARG_LOCATION_AVAILABLE to isLocationAvailable))
-                .addTag(WORK_TAG_REFRESH)
-                .build()
+        val ratesRefreshRequest = buildRatesRefreshRequest(constraints, isLocationAvailable)
 
         val cleanupRequest =
             PeriodicWorkRequestBuilder<CleanupWorker>(1, TimeUnit.DAYS)

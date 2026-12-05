@@ -19,6 +19,7 @@ plugins {
     kotlin("plugin.serialization")
     alias(libs.plugins.sqlidelight)
     alias(libs.plugins.koin.compiler)
+    alias(libs.plugins.metro)
 }
 
 kotlin {
@@ -33,8 +34,9 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
-                implementation(project(":api:api"))
-                implementation(project(":data:impl"))
+                api(project(":api:api"))
+                api(project(":data:api"))
+                api(project(":data:impl"))
                 implementation(libs.kotlinx.coroutines.core)
                 implementation(libs.androidx.annotation)
                 implementation(libs.androidx.collection)

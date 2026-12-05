@@ -17,6 +17,7 @@
 plugins {
     id("buildlogic.library-conventions")
     alias(libs.plugins.koin.compiler)
+    alias(libs.plugins.metro)
 }
 
 kotlin {
@@ -27,8 +28,9 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
-                implementation(project(":data:api"))
-                implementation(project(":domain:impl"))
+                api(project(":data:api"))
+                api(project(":domain:api"))
+                api(project(":domain:impl"))
                 implementation(libs.koin.core)
             }
         }

@@ -17,6 +17,7 @@
 plugins {
     id("buildlogic.library-conventions")
     kotlin("plugin.serialization")
+    alias(libs.plugins.metro)
 }
 
 kotlin {

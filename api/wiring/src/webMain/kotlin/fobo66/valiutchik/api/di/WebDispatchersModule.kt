@@ -14,16 +14,16 @@
  *    limitations under the License.
  */
 
-package fobo66.valiutchik.core.model.datasource
+package fobo66.valiutchik.api.di
 
-import fobo66.valiutchik.core.entities.Location
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.DependencyGraph
+import dev.zacsweers.metro.Provides
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 
-private const val IP_GEOLOCATION_REQUESTED = "whatsmyip"
-
-class LocationDataSourceIpImpl : LocationDataSource {
-    override suspend fun resolveLocation(): Location = Location(
-        latitude = UNKNOWN_COORDINATE,
-        longitude = UNKNOWN_COORDINATE,
-        ipAddress = IP_GEOLOCATION_REQUESTED
-    )
+@DependencyGraph(AppScope::class)
+interface WebDispatchersModule : DispatchersModule {
+    @Provides
+    fun provideDispatcher(): CoroutineDispatcher = Dispatchers.Default
 }

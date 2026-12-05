@@ -19,8 +19,9 @@ plugins {
     alias(libs.plugins.compose)
     alias(libs.plugins.licenses)
     alias(libs.plugins.baseline.profile)
-    alias(libs.plugins.koin.compiler)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.metro)
+    alias(libs.plugins.kotlin.serialization)
     id("buildlogic.common-conventions")
     id("buildlogic.android-conventions")
 }
@@ -82,11 +83,10 @@ aboutLibraries {
 dependencies {
     implementation(project(":ui"))
     implementation(project(":widget"))
-    implementation(project(":domain:api"))
-    implementation(project(":domain:wiring"))
-    implementation(project(":presentation:wiring"))
-    implementation(project(":api:wiring"))
-    implementation(project(":data:wiring"))
+    api(project(":domain:wiring"))
+    api(project(":presentation:wiring"))
+    api(project(":api:wiring"))
+    api(project(":data:wiring"))
 
     // kotlin
     implementation(libs.kotlinx.coroutines.android)
@@ -99,6 +99,7 @@ dependencies {
     ksp(libs.androidx.appfunctions.compiler)
     implementation(libs.androidx.startup)
     implementation(libs.androidx.core)
+    implementation(libs.androidx.datastore.proto)
     implementation(libs.androidx.splashscreen)
     implementation(libs.androidx.tracing)
     implementation(libs.androidx.window)
@@ -108,6 +109,9 @@ dependencies {
     baselineProfile(project(":baselineprofile"))
 
     // compose
+    implementation(libs.circuit.runtime)
+    implementation(libs.circuit.foundation)
+    implementation(libs.kotlinx.serialization)
     implementation(libs.compose.ui)
     implementation(libs.compose.xr)
     implementation(libs.compose.material)
@@ -122,10 +126,8 @@ dependencies {
     implementation(libs.androidx.lifecycle.compose)
     implementation(libs.androidx.lifecycle.viewmodel)
 
-    implementation(libs.koin.android)
-    implementation(libs.koin.compose)
-    implementation(libs.koin.viewmodel)
-    implementation(libs.koin.work)
+    implementation(libs.metrox.android)
+    implementation(libs.metrox.viewmodel.compose)
 
     implementation(libs.napier)
 
