@@ -31,20 +31,12 @@ kotlin {
                 api(project(":data:api"))
                 api(project(":domain:api"))
                 api(project(":domain:impl"))
-                implementation(libs.koin.core)
             }
         }
 
         commonTest {
             dependencies {
                 implementation(kotlin("test"))
-            }
-        }
-
-        named("desktopTest") {
-            dependencies {
-                implementation(libs.koin.test)
-                implementation(libs.ktor.client)
             }
         }
     }
