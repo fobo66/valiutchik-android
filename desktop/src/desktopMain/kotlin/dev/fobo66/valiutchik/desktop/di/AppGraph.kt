@@ -22,8 +22,6 @@ import dev.zacsweers.metro.DependencyGraph
 import dev.zacsweers.metro.Provides
 import dev.zacsweers.metrox.viewmodel.MetroViewModelFactory
 import dev.zacsweers.metrox.viewmodel.ViewModelGraph
-import fobo66.valiutchik.api.di.CredentialsModule
-import fobo66.valiutchik.core.di.DesktopThirdPartyModule
 import fobo66.valiutchik.core.model.datasource.UriDataSource
 import fobo66.valiutchik.core.model.datasource.UriDataSourceExternalImpl
 import fobo66.valiutchik.domain.usecases.RatesInteractor
@@ -33,8 +31,7 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.asCoroutineDispatcher
 
 @DependencyGraph(
-    AppScope::class,
-    bindingContainers = [CredentialsModule::class, DesktopThirdPartyModule::class]
+    AppScope::class
 )
 interface AppGraph : ViewModelGraph {
 

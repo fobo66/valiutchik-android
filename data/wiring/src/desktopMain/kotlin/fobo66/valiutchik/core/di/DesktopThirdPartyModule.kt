@@ -24,6 +24,7 @@ import app.cash.sqldelight.driver.jdbc.sqlite.JdbcSqliteDriver
 import dev.fobo66.valiutchik.core.db.Database
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.SingleIn
 import java.io.File
@@ -31,6 +32,7 @@ import java.util.Properties
 import okio.Path.Companion.toPath
 
 @BindingContainer
+@ContributesTo(AppScope::class)
 object DesktopThirdPartyModule {
     @Provides
     @SingleIn(AppScope::class)
