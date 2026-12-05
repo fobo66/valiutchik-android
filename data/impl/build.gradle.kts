@@ -32,7 +32,7 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
-                api(project(":data:api"))
+                implementation(project(":data:api"))
                 implementation(project(":api:api"))
                 implementation(libs.kotlinx.coroutines.core)
                 implementation(libs.androidx.annotation)
@@ -48,6 +48,7 @@ kotlin {
                 implementation(libs.androidx.datastore.core)
                 implementation(libs.napier)
                 implementation(libs.uri)
+                implementation(libs.compose.resources)
             }
         }
 
@@ -75,6 +76,7 @@ kotlin {
 
         androidMain {
             dependencies {
+                implementation(libs.androidx.core)
                 implementation(libs.androidx.datastore)
                 implementation(libs.sqlidelight.android)
             }
