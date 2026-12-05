@@ -39,7 +39,7 @@ open class App :
         get() = appGraph
     override val workManagerConfiguration: Configuration
         get() = Configuration.Builder()
-            .setMinimumLoggingLevel(android.util.Log.INFO)
+            .setMinimumLoggingLevel(android.util.Log.ERROR)
             .setWorkerFactory(
                 DelegatingWorkerFactory().apply {
                     addFactory(appGraph.metroWorkerFactory)
