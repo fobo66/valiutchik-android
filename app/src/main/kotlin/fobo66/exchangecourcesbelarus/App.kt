@@ -23,11 +23,9 @@ import dev.zacsweers.metro.createGraphFactory
 import dev.zacsweers.metrox.android.MetroAppComponentProviders
 import dev.zacsweers.metrox.android.MetroApplication
 import fobo66.exchangecourcesbelarus.di.AppGraph
-import org.koin.core.component.KoinComponent
 
 open class App :
     Application(),
-    KoinComponent,
     MetroApplication,
     Configuration.Provider {
     private lateinit var appGraph: AppGraph

@@ -19,7 +19,6 @@ plugins {
     alias(libs.plugins.compose)
     alias(libs.plugins.licenses)
     alias(libs.plugins.baseline.profile)
-    alias(libs.plugins.koin.compiler)
     alias(libs.plugins.ksp)
     alias(libs.plugins.metro)
     alias(libs.plugins.kotlin.serialization)
@@ -112,6 +111,7 @@ dependencies {
     // compose
     implementation(libs.circuit.runtime)
     implementation(libs.circuit.foundation)
+    implementation(libs.kotlinx.serialization)
     implementation(libs.compose.ui)
     implementation(libs.compose.xr)
     implementation(libs.compose.material)
@@ -126,11 +126,6 @@ dependencies {
     implementation(libs.androidx.lifecycle.compose)
     implementation(libs.androidx.lifecycle.viewmodel)
 
-    implementation(libs.koin.android)
-    implementation(libs.koin.compose)
-    implementation(libs.koin.viewmodel)
-    implementation(libs.kotlinx.serialization)
-    implementation(libs.koin.work)
     implementation(libs.metrox.android)
     implementation(libs.metrox.viewmodel.compose)
 
