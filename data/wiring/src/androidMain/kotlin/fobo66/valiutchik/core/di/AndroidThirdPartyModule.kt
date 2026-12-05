@@ -25,12 +25,14 @@ import app.cash.sqldelight.driver.android.AndroidSqliteDriver
 import dev.fobo66.valiutchik.core.db.Database
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.SingleIn
 
 internal val Context.preferences by preferencesDataStore(PREFERENCES_NAME)
 
 @BindingContainer
+@ContributesTo(AppScope::class)
 object AndroidThirdPartyModule {
     @Provides
     @SingleIn(AppScope::class)

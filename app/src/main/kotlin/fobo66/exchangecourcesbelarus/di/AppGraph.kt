@@ -31,15 +31,12 @@ import dev.zacsweers.metrox.android.MetroAppComponentProviders
 import dev.zacsweers.metrox.viewmodel.ViewModelGraph
 import fobo66.exchangecourcesbelarus.work.ListenableWorkerFactory
 import fobo66.exchangecourcesbelarus.work.MetroWorkerFactory
-import fobo66.valiutchik.api.di.CredentialsModule
-import fobo66.valiutchik.core.di.AndroidThirdPartyModule
 import kotlin.reflect.KClass
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 
 @DependencyGraph(
-    AppScope::class,
-    bindingContainers = [CredentialsModule::class, AndroidThirdPartyModule::class]
+    AppScope::class
 )
 interface AppGraph :
     MetroAppComponentProviders,
