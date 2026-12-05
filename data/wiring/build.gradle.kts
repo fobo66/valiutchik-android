@@ -18,7 +18,6 @@ plugins {
     id("buildlogic.library-conventions")
     kotlin("plugin.serialization")
     alias(libs.plugins.sqlidelight)
-    alias(libs.plugins.koin.compiler)
     alias(libs.plugins.metro)
 }
 
@@ -41,7 +40,6 @@ kotlin {
                 implementation(libs.androidx.annotation)
                 implementation(libs.androidx.collection)
                 implementation(libs.aboutlibraries.core)
-                implementation(libs.koin.core)
                 implementation(libs.kotlinx.serialization)
                 implementation(libs.kotlinx.serialization.io)
                 implementation(libs.kotlinx.io)
@@ -70,16 +68,8 @@ kotlin {
             }
         }
 
-        named("desktopTest") {
-            dependencies {
-                implementation(libs.koin.test)
-                implementation(libs.truth)
-            }
-        }
-
         androidMain {
             dependencies {
-                implementation(libs.koin.android)
                 implementation(libs.androidx.datastore)
                 implementation(libs.sqlidelight.android)
             }
@@ -92,24 +82,6 @@ kotlin {
                 implementation(libs.androidx.sqlite.web)
                 implementation(libs.sqlidelight.js)
                 implementation(libs.sqlidelight.androidx.web)
-            }
-        }
-
-        named("androidHostTest") {
-            dependencies {
-                implementation(libs.truth)
-                implementation(libs.koin.test)
-                implementation(libs.ktor.client)
-            }
-        }
-
-        named("androidDeviceTest") {
-            dependencies {
-                implementation(libs.truth)
-                implementation(libs.androidx.test.rules)
-                implementation(libs.androidx.test.junit)
-                implementation(libs.androidx.test.truth)
-                implementation(libs.androidx.test.espresso.intents)
             }
         }
     }

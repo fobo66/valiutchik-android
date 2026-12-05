@@ -63,8 +63,6 @@ kotlin {
                 implementation(libs.compose.material.adaptive)
                 implementation(libs.compose.material.adaptive.layout)
                 implementation(libs.compose.material.adaptive.navigation)
-                implementation(libs.koin.core)
-                implementation(libs.koin.viewmodel)
                 implementation(libs.metrox.viewmodel.compose)
                 implementation(libs.circuit.foundation)
                 implementation(libs.circuit.runtime)

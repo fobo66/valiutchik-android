@@ -38,7 +38,6 @@ kotlin {
                 implementation(libs.androidx.annotation)
                 implementation(libs.androidx.collection)
                 implementation(libs.aboutlibraries.core)
-                implementation(libs.koin.core)
                 implementation(libs.kotlinx.serialization)
                 implementation(libs.kotlinx.serialization.io)
                 implementation(libs.kotlinx.io)
@@ -76,7 +75,6 @@ kotlin {
 
         androidMain {
             dependencies {
-                implementation(libs.koin.android)
                 implementation(libs.androidx.datastore)
                 implementation(libs.sqlidelight.android)
             }
@@ -89,14 +87,6 @@ kotlin {
                 implementation(libs.androidx.sqlite.web)
                 implementation(libs.sqlidelight.js)
                 implementation(libs.sqlidelight.androidx.web)
-            }
-        }
-
-        named("androidHostTest") {
-            dependencies {
-                implementation(libs.truth)
-                implementation(libs.koin.test)
-                implementation(libs.ktor.client)
             }
         }
 

@@ -16,7 +16,6 @@
 
 plugins {
     id("buildlogic.library-conventions")
-    alias(libs.plugins.koin.compiler)
     alias(libs.plugins.metro)
 }
 
