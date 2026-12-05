@@ -40,10 +40,10 @@ abstract class ExchangeRatesAppFunctionsService : AppFunctionService() {
      */
     @AppFunctionDeclaration(isDescribedByKDoc = true)
     suspend fun loadExchangeRateForCurrency(currency: String): String? {
-        val rate = context.appStateStore.data
-            .map { rates -> rates.firstOrNull { it.currencyName == currency } }
+        val rate = appStateStore.data
+            .map { state -> state.rates.firstOrNull { it.currencyName == currency } }
             .first()
 
-        rate?.rateValue
+        return rate?.rateValue
     }
 }

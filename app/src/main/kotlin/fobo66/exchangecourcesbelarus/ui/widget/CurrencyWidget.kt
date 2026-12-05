@@ -21,7 +21,6 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.LocalContext
@@ -31,6 +30,7 @@ import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.provideContent
+import androidx.work.WorkManager
 import dev.fobo66.valiutchik.android.widget.ActionListLayout
 import dev.fobo66.valiutchik.android.widget.PreviewLargeWidget
 import dev.fobo66.valiutchik.android.widget.PreviewMediumWidget
@@ -38,24 +38,21 @@ import dev.fobo66.valiutchik.android.widget.PreviewSmallWidget
 import fobo66.exchangecourcesbelarus.R
 import fobo66.exchangecourcesbelarus.entity.appStateStore
 import fobo66.exchangecourcesbelarus.ui.MainActivity
+import fobo66.exchangecourcesbelarus.work.buildConstraints
+import fobo66.exchangecourcesbelarus.work.buildRatesRefreshRequest
 import fobo66.valiutchik.domain.entities.BestCurrencyRate
-import fobo66.valiutchik.domain.usecases.ForceRefreshExchangeRates
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.launch
-import org.koin.core.component.inject
 
 class CurrencyWidget : GlanceAppWidget() {
-    private val refreshExchangeRates: ForceRefreshExchangeRates by inject()
 
     override val sizeMode: SizeMode
         get() = SizeMode.Exact
 
     override suspend fun provideGlance(context: Context, id: GlanceId): Nothing {
         provideContent {
-            val scope = rememberCoroutineScope()
             val rates by context.appStateStore.data.map { it.rates.toImmutableList() }
                 .collectAsState(persistentListOf())
 
@@ -63,10 +60,9 @@ class CurrencyWidget : GlanceAppWidget() {
                 CurrencyWidgetContent(
                     rates = rates,
                     onTitleBarActionClick = {
-                        scope.launch {
-                            refreshExchangeRates()
-                            update(context, id)
-                        }
+                        val constraints = buildConstraints()
+                        val ratesRefreshRequest = buildRatesRefreshRequest(constraints)
+                        WorkManager.getInstance(context).enqueue(ratesRefreshRequest)
                     }
                 )
             }
