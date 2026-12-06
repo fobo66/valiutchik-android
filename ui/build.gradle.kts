@@ -79,6 +79,7 @@ kotlin {
 
         androidMain {
             dependencies {
+                implementation(libs.androidx.activity)
                 implementation(libs.compose.ui.preview)
                 implementation(libs.compose.ui.tooling)
             }
