@@ -61,6 +61,7 @@ interface AppGraph :
         .addUiFactories(uiFactories)
         .build()
 
+    @Suppress("InjectDispatcher") // duh
     @Provides
     fun provideDispatcher(): CoroutineDispatcher = Dispatchers.Default
 
