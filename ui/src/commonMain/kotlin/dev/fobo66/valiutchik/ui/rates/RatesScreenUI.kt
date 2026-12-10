@@ -21,6 +21,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.window.core.layout.WindowSizeClass
 import com.slack.circuit.codegen.annotations.CircuitInject
+import dev.fobo66.valiutchik.presentation.entity.RatesScreen
+import dev.fobo66.valiutchik.presentation.entity.RatesScreenEvent
 import dev.fobo66.valiutchik.ui.share.rememberShareProvider
 import dev.zacsweers.metro.AppScope
 

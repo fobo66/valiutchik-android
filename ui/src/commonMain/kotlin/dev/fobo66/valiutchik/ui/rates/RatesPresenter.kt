@@ -28,8 +28,12 @@ import com.slack.circuit.retained.produceRetainedState
 import com.slack.circuit.retained.rememberRetained
 import com.slack.circuit.runtime.Navigator
 import com.slack.circuit.runtime.presenter.Presenter
+import dev.fobo66.valiutchik.presentation.entity.RatesScreen
+import dev.fobo66.valiutchik.presentation.entity.RatesScreenEvent
 import dev.zacsweers.metro.AppScope
-import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.Assisted
+import dev.zacsweers.metro.AssistedFactory
+import dev.zacsweers.metro.AssistedInject
 import fobo66.valiutchik.domain.entities.BestCurrencyRate
 import fobo66.valiutchik.domain.usecases.CopyCurrencyRateToClipboard
 import fobo66.valiutchik.domain.usecases.FindBankOnMap
@@ -39,10 +43,9 @@ import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.launch
 
-@CircuitInject(RatesScreen::class, AppScope::class)
-@Inject
+@AssistedInject
 class RatesPresenter(
-    private val navigator: Navigator,
+    @Assisted private val navigator: Navigator,
     private val ratesInteractor: RatesInteractor,
     private val copyCurrencyRateToClipboard: CopyCurrencyRateToClipboard,
     private val findBankOnMap: FindBankOnMap
@@ -89,5 +92,11 @@ class RatesPresenter(
                 RatesScreenEvent.OpenSettings -> navigator.onNavEvent(NavEvent.Forward)
             }
         }
+    }
+
+    @CircuitInject(RatesScreen::class, AppScope::class)
+    @AssistedFactory
+    interface Factory {
+        fun create(navigator: Navigator): RatesPresenter
     }
 }

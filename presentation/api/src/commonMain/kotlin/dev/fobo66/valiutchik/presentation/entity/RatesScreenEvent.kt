@@ -14,11 +14,13 @@
  *    limitations under the License.
  */
 
-package dev.fobo66.valiutchik.ui.rates
+package dev.fobo66.valiutchik.presentation.entity
 
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.Stable
 import com.slack.circuit.runtime.CircuitUiEvent
 
+@Stable
 sealed interface RatesScreenEvent : CircuitUiEvent {
     @Immutable
     data object Refresh : RatesScreenEvent

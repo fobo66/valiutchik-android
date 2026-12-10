@@ -14,17 +14,20 @@
  *    limitations under the License.
  */
 
-package dev.fobo66.valiutchik.ui.rates
+package dev.fobo66.valiutchik.presentation.entity
 
 import com.slack.circuit.runtime.CircuitUiState
+import com.slack.circuit.serialization.CircuitSerializable
 import com.slack.circuitx.adaptive.ExperimentalCircuitAdaptiveApi
 import com.slack.circuitx.adaptive.PaneScreen
 import com.slack.circuitx.adaptive.PaneStyle
+import dev.zacsweers.metro.AppScope
 import fobo66.valiutchik.domain.entities.BestCurrencyRate
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 
 @OptIn(ExperimentalCircuitAdaptiveApi::class)
+@CircuitSerializable(AppScope::class)
 data object RatesScreen : PaneScreen {
     override val paneStyle: PaneStyle
         get() = PaneStyle.List

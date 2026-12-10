@@ -14,13 +14,11 @@
  *    limitations under the License.
  */
 
-@file:OptIn(ExperimentalWasmDsl::class)
-
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
-
 plugins {
     id("buildlogic.library-conventions")
     alias(libs.plugins.android.lint)
+    alias(libs.plugins.metro)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 kotlin {
@@ -45,8 +43,15 @@ kotlin {
                 implementation(libs.kotlinx.datetime)
                 implementation(libs.androidx.lifecycle.viewmodel)
                 implementation(libs.circuit.foundation)
+                implementation(libs.circuit.runtime)
+                implementation(libs.circuit.adaptive)
+                implementation(libs.circuit.serialization)
                 implementation(libs.compose.stable.marker)
             }
         }
     }
+}
+
+metro {
+    enableCircuitCodegen = true
 }
