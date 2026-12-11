@@ -1,5 +1,5 @@
 /*
- *    Copyright 2025 Andrey Mukamolov
+ *    Copyright 2026 Andrey Mukamolov
  *
  *    Licensed under the Apache License, Version 2.0 (the "License");
  *    you may not use this file except in compliance with the License.
@@ -17,8 +17,33 @@
 package fobo66.exchangecourcesbelarus
 
 import android.app.Application
-import org.koin.core.component.KoinComponent
+import androidx.work.Configuration
+import androidx.work.DelegatingWorkerFactory
+import dev.zacsweers.metro.createGraphFactory
+import dev.zacsweers.metrox.android.MetroAppComponentProviders
+import dev.zacsweers.metrox.android.MetroApplication
+import fobo66.exchangecourcesbelarus.di.AppGraph
 
 open class App :
     Application(),
-    KoinComponent
+    MetroApplication,
+    Configuration.Provider {
+    private lateinit var appGraph: AppGraph
+
+    override fun onCreate() {
+        super.onCreate()
+        appGraph = createGraphFactory<AppGraph.Factory>().create(this)
+    }
+
+    override val appComponentProviders: MetroAppComponentProviders
+        get() = appGraph
+    override val workManagerConfiguration: Configuration
+        get() = Configuration.Builder()
+            .setMinimumLoggingLevel(android.util.Log.ERROR)
+            .setWorkerFactory(
+                DelegatingWorkerFactory().apply {
+                    addFactory(appGraph.metroWorkerFactory)
+                }
+            )
+            .build()
+}

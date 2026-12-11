@@ -16,9 +16,5 @@
 
 package fobo66.valiutchik.core.di
 
-import org.koin.core.module.Module
-
 internal const val DATABASE_NAME = "currency-rates-db"
 internal const val PREFERENCES_NAME = "valiutchik-prefs.preferences_pb"
-
-expect val thirdPartyModule: Module

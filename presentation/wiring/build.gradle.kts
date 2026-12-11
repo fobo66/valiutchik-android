@@ -13,15 +13,10 @@
  *    See the License for the specific language governing permissions and
  *    limitations under the License.
  */
-
-@file:OptIn(ExperimentalWasmDsl::class)
-
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
-
 plugins {
     id("buildlogic.library-conventions")
     alias(libs.plugins.android.lint)
-    alias(libs.plugins.koin.compiler)
+    alias(libs.plugins.metro)
 }
 
 kotlin {
@@ -40,23 +35,16 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
-                implementation(project(":domain:api"))
-                implementation(project(":presentation:impl"))
-                implementation(libs.koin.core)
-                implementation(libs.koin.viewmodel)
+                api(project(":domain:api"))
+                api(project(":presentation:api"))
+                api(project(":presentation:impl"))
+                implementation(libs.metrox.viewmodel)
             }
         }
 
         commonTest {
             dependencies {
                 implementation(libs.kotlin.test)
-            }
-        }
-
-        named("desktopTest") {
-            dependencies {
-                implementation(libs.koin.test)
-                implementation(libs.ktor.client)
             }
         }
     }

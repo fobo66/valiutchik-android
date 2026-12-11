@@ -17,14 +17,20 @@
 package fobo66.valiutchik.api.di
 
 import Secrets
-import org.koin.core.qualifier.qualifier
-import org.koin.dsl.module
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.Named
+import dev.zacsweers.metro.Provides
 
-val credentialsModule = module {
-    single(qualifier(Api.GEOCODING_API_KEY)) {
-        Secrets.GEOAPIFY_API_KEY
-    }
-    single(qualifier(Api.IP_GEOCODING_API_KEY)) {
-        Secrets.IPGEOCODING_API_KEY
-    }
+@BindingContainer
+@ContributesTo(AppScope::class)
+object CredentialsModule {
+    @Provides
+    @Named("GeocodingApiKey")
+    fun provideGeocodingApiKey(): String = Secrets.GEOAPIFY_API_KEY
+
+    @Provides
+    @Named("IpGeocodingApiKey")
+    fun provideIpGeocodingApiKey(): String = Secrets.IPGEOCODING_API_KEY
 }
