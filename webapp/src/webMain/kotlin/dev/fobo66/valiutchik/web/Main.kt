@@ -17,50 +17,32 @@
 package dev.fobo66.valiutchik.web
 
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
-import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.window.ComposeViewport
-import dev.fobo66.valiutchik.presentation.di.viewModelsModule
 import dev.fobo66.valiutchik.ui.main.MainContent
 import dev.fobo66.valiutchik.ui.theme.AppTheme
-import dev.fobo66.valiutchik.web.di.dispatchersModule
-import fobo66.valiutchik.api.di.apiModule
-import fobo66.valiutchik.core.di.repositoriesModule
-import fobo66.valiutchik.domain.di.domainModule
-import fobo66.valiutchik.domain.di.refreshModule
+import dev.fobo66.valiutchik.web.di.AppGraph
+import dev.zacsweers.metro.createGraph
+import dev.zacsweers.metrox.viewmodel.LocalMetroViewModelFactory
 import io.github.aakira.napier.DebugAntilog
 import io.github.aakira.napier.Napier
 import org.jetbrains.compose.resources.configureWebResources
-import org.koin.compose.KoinApplication
-import org.koin.dsl.koinConfiguration
 
-@OptIn(ExperimentalComposeUiApi::class)
 fun main() {
     configureWebResources { resourcePathMapping { path -> "./$path" } }
+    val appGraph = createGraph<AppGraph>()
     ComposeViewport {
         SideEffect(Unit) {
             Napier.base(DebugAntilog())
         }
-
-        KoinApplication(
-            configuration = koinConfiguration(declaration = {
-                modules(
-                    viewModelsModule,
-                    domainModule,
-                    apiModule,
-                    repositoriesModule,
-                    refreshModule,
-                    dispatchersModule
+        AppTheme {
+            CompositionLocalProvider(LocalMetroViewModelFactory provides appGraph.metroVmf) {
+                MainContent(
+                    modifier = Modifier.fillMaxSize()
                 )
-            }),
-            content = {
-                AppTheme {
-                    MainContent(
-                        modifier = Modifier.fillMaxSize()
-                    )
-                }
             }
-        )
+        }
     }
 }

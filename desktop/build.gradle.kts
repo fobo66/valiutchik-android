@@ -22,6 +22,7 @@ plugins {
     alias(libs.plugins.compose)
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.licenses)
+    alias(libs.plugins.metro)
     id("buildlogic.common-conventions")
 }
 
@@ -41,19 +42,19 @@ kotlin {
                 implementation(project(":domain:wiring"))
                 implementation(project(":presentation:wiring"))
                 implementation(libs.compose.ui)
+                implementation(libs.compose.foundation)
                 implementation(libs.compose.resources)
                 implementation(libs.compose.material)
                 implementation(libs.kotlinx.coroutines.core)
-                implementation(libs.koin.core)
-                implementation(libs.koin.compose)
-                implementation(libs.koin.viewmodel)
+                implementation(libs.metrox.viewmodel)
+                implementation(libs.metrox.viewmodel.compose)
+                implementation(libs.androidx.datastore)
                 implementation(libs.napier)
             }
         }
 
         named("desktopMain") {
             dependencies {
-                implementation(compose.desktop.currentOs)
                 implementation(libs.kotlinx.coroutines.swing)
                 implementation(libs.slf4j)
                 implementation(libs.logback)

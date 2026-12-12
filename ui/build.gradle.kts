@@ -14,8 +14,9 @@
  *    limitations under the License.
  */
 
-@file:OptIn(ExperimentalWasmDsl::class)
+@file:OptIn(ExperimentalWasmDsl::class, ExperimentalMetroGradleApi::class)
 
+import dev.zacsweers.metro.gradle.ExperimentalMetroGradleApi
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 
 plugins {
@@ -23,9 +24,18 @@ plugins {
     alias(libs.plugins.android.lint)
     alias(libs.plugins.compose)
     alias(libs.plugins.compose.multiplatform)
+    alias(libs.plugins.metro)
+    id("kotlin-parcelize")
 }
 
 kotlin {
+    compilerOptions {
+        freeCompilerArgs.addAll(
+            "-P",
+            "plugin:org.jetbrains.kotlin.parcelize:additionalAnnotation=dev.fobo66.valiutchik.ui.entities.Parcelize",
+            "-Xexpect-actual-classes"
+        )
+    }
     android {
         namespace = "dev.fobo66.valiutchik.ui"
 
@@ -53,8 +63,10 @@ kotlin {
                 implementation(libs.compose.material.adaptive)
                 implementation(libs.compose.material.adaptive.layout)
                 implementation(libs.compose.material.adaptive.navigation)
-                implementation(libs.koin.core)
-                implementation(libs.koin.viewmodel)
+                implementation(libs.metrox.viewmodel.compose)
+                implementation(libs.circuit.foundation)
+                implementation(libs.circuit.runtime)
+                implementation(libs.circuit.adaptive)
             }
         }
 
@@ -67,6 +79,7 @@ kotlin {
 
         androidMain {
             dependencies {
+                implementation(libs.androidx.activity)
                 implementation(libs.compose.ui.preview)
                 implementation(libs.compose.ui.tooling)
             }
@@ -74,14 +87,18 @@ kotlin {
 
         named("desktopMain") {
             dependencies {
-                implementation(compose.desktop.currentOs)
+                implementation(libs.compose.ui)
+                implementation(libs.compose.foundation)
+                implementation(libs.compose.material)
                 implementation(libs.compose.ui.tooling)
             }
         }
 
         named("desktopTest") {
             dependencies {
-                implementation(compose.desktop.currentOs)
+                implementation(libs.compose.ui)
+                implementation(libs.compose.foundation)
+                implementation(libs.compose.material)
             }
         }
 
@@ -94,6 +111,10 @@ kotlin {
             }
         }
     }
+}
+
+metro {
+    enableCircuitCodegen = true
 }
 
 detekt {

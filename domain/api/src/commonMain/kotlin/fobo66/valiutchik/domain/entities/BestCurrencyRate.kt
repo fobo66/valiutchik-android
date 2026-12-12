@@ -18,17 +18,20 @@ package fobo66.valiutchik.domain.entities
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
+import kotlinx.serialization.Serializable
 
 @Stable
-sealed class BestCurrencyRate(
-    open val key: Long,
-    open val bank: String,
-    open val rateValue: String,
-    open val quantity: Long,
-    open val currencyName: String,
-    open val currencySymbol: String
-) {
+@Serializable
+sealed class BestCurrencyRate {
+    abstract val key: Long
+    abstract val bank: String
+    abstract val rateValue: String
+    abstract val quantity: Long
+    abstract val currencyName: String
+    abstract val currencySymbol: String
+
     @Immutable
+    @Serializable
     data class BuyRate(
         override val key: Long,
         override val bank: String,
@@ -36,9 +39,10 @@ sealed class BestCurrencyRate(
         override val quantity: Long,
         override val currencyName: String,
         override val currencySymbol: String
-    ) : BestCurrencyRate(key, bank, rateValue, quantity, currencyName, currencySymbol)
+    ) : BestCurrencyRate()
 
     @Immutable
+    @Serializable
     data class SellRate(
         override val key: Long,
         override val bank: String,
@@ -46,5 +50,5 @@ sealed class BestCurrencyRate(
         override val quantity: Long,
         override val currencyName: String,
         override val currencySymbol: String
-    ) : BestCurrencyRate(key, bank, rateValue, quantity, currencyName, currencySymbol)
+    ) : BestCurrencyRate()
 }

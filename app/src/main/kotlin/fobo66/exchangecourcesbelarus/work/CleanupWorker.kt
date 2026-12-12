@@ -19,15 +19,21 @@ package fobo66.exchangecourcesbelarus.work
 import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Assisted
+import dev.zacsweers.metro.AssistedFactory
+import dev.zacsweers.metro.AssistedInject
+import dev.zacsweers.metro.ContributesIntoMap
 import fobo66.valiutchik.domain.usecases.CleanUpOldRates
 import io.github.aakira.napier.Napier
 import kotlin.time.measureTime
 
+@AssistedInject
 class CleanupWorker(
     private val cleanUpOldRates: CleanUpOldRates,
-    appContext: Context,
-    params: WorkerParameters
-) : CoroutineWorker(appContext, params) {
+    @Assisted context: Context,
+    @Assisted workerParameters: WorkerParameters
+) : CoroutineWorker(context, workerParameters) {
     override suspend fun doWork(): Result {
         val cleanupTime = measureTime {
             cleanUpOldRates()
@@ -37,5 +43,12 @@ class CleanupWorker(
             "Cleanup took ${cleanupTime.inWholeMilliseconds} ms"
         }
         return Result.success()
+    }
+
+    @AssistedFactory
+    @ContributesIntoMap(AppScope::class)
+    @WorkerFactoryKey(CleanupWorker::class)
+    interface Factory : ListenableWorkerFactory {
+        override fun create(context: Context, workerParameters: WorkerParameters): CleanupWorker
     }
 }

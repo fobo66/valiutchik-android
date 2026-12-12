@@ -30,6 +30,8 @@
       android:localeConfig="@xml/locales_config"
       android:roundIcon="@mipmap/ic_launcher_round"
       android:theme="@style/ExchangeCoursesTheme"
+      android:appComponentFactory="dev.zacsweers.metrox.android.MetroAppComponentFactory"
+      tools:replace="android:appComponentFactory"
       tools:targetApi="tiramisu">
     <profileable android:shell="true" />
 
@@ -62,9 +64,6 @@
         android:authorities="${applicationId}.androidx-startup"
         android:exported="false"
         tools:node="merge">
-      <meta-data
-          android:name="fobo66.exchangecourcesbelarus.init.KoinInitializer"
-          android:value="androidx.startup" />
       <meta-data
           android:name="androidx.work.WorkManagerInitializer"
           android:value="androidx.startup"

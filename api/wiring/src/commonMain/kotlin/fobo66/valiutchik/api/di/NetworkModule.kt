@@ -16,6 +16,11 @@
 
 package fobo66.valiutchik.api.di
 
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.Provides
+import dev.zacsweers.metro.SingleIn
 import io.github.aakira.napier.Napier
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.compression.ContentEncoding
@@ -26,40 +31,38 @@ import io.ktor.client.plugins.logging.Logging
 import io.ktor.http.HttpHeaders
 import io.ktor.serialization.kotlinx.json.json
 import kotlinx.serialization.json.Json
-import org.koin.dsl.module
 
-val networkModule =
-    module {
-        single<Logger> {
-            object : Logger {
+@BindingContainer
+@ContributesTo(AppScope::class)
+object NetworkModule {
+
+    @Provides
+    @SingleIn(AppScope::class)
+    fun provideJson(): Json = Json {
+        isLenient = true
+        ignoreUnknownKeys = true
+    }
+
+    @Provides
+    @SingleIn(AppScope::class)
+    fun provideHttpClient(json: Json): HttpClient = httpClient {
+        install(ContentNegotiation) {
+            json(json)
+        }
+        install(ContentEncoding) {
+            gzip()
+            deflate()
+        }
+        install(Logging) {
+            logger = object : Logger {
                 override fun log(message: String) {
                     Napier.d(message, tag = "Ktor")
                 }
             }
-        }
-        single<Json> {
-            Json {
-                isLenient = true
-                ignoreUnknownKeys = true
-            }
+            level = LogLevel.HEADERS
+            sanitizeHeader { header -> header == HttpHeaders.Authorization }
         }
 
-        single<HttpClient> {
-            httpClient {
-                install(ContentNegotiation) {
-                    json(get())
-                }
-                install(ContentEncoding) {
-                    gzip()
-                    deflate()
-                }
-                install(Logging) {
-                    logger = get()
-                    level = LogLevel.HEADERS
-                    sanitizeHeader { header -> header == HttpHeaders.Authorization }
-                }
-
-                expectSuccess = true
-            }
-        }
+        expectSuccess = true
     }
+}

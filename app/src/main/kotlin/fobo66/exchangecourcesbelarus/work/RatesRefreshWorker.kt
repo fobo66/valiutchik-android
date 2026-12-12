@@ -20,21 +20,31 @@ import android.content.Context
 import androidx.glance.appwidget.updateAll
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.Assisted
+import dev.zacsweers.metro.AssistedFactory
+import dev.zacsweers.metro.AssistedInject
+import dev.zacsweers.metro.ContributesIntoMap
+import fobo66.exchangecourcesbelarus.entity.appStateStore
 import fobo66.exchangecourcesbelarus.ui.widget.CurrencyWidget
 import fobo66.valiutchik.domain.entities.RefreshException
 import fobo66.valiutchik.domain.usecases.ForceRefreshExchangeRates
 import fobo66.valiutchik.domain.usecases.ForceRefreshExchangeRatesForDefaultCity
+import fobo66.valiutchik.domain.usecases.LoadExchangeRates
 import io.github.aakira.napier.Napier
 import kotlin.time.measureTime
+import kotlinx.coroutines.flow.first
 
 const val WORKER_ARG_LOCATION_AVAILABLE = "isLocationAvailable"
 
+@AssistedInject
 class RatesRefreshWorker(
+    private val loadExchangeRates: LoadExchangeRates,
     private val refreshExchangeRates: ForceRefreshExchangeRates,
     private val refreshExchangeRatesForDefaultCity: ForceRefreshExchangeRatesForDefaultCity,
-    appContext: Context,
-    params: WorkerParameters
-) : CoroutineWorker(appContext, params) {
+    @Assisted context: Context,
+    @Assisted workerParameters: WorkerParameters
+) : CoroutineWorker(context, workerParameters) {
     override suspend fun doWork(): Result = try {
         val refreshTime = measureTime {
             val isLocationAvailable =
@@ -45,7 +55,7 @@ class RatesRefreshWorker(
             } else {
                 refreshExchangeRatesForDefaultCity()
             }
-            CurrencyWidget().updateAll(applicationContext)
+            updateWidgets()
         }
         Napier.d {
             "Refresh took ${refreshTime.inWholeMilliseconds} ms"
@@ -54,5 +64,24 @@ class RatesRefreshWorker(
     } catch (e: RefreshException) {
         Napier.e("Background refresh failed", e)
         Result.failure()
+    }
+
+    private suspend fun updateWidgets() {
+        val rates = loadExchangeRates().first()
+        applicationContext.appStateStore.updateData { state ->
+            state.copy(rates = rates)
+        }
+
+        CurrencyWidget().updateAll(applicationContext)
+    }
+
+    @AssistedFactory
+    @ContributesIntoMap(AppScope::class)
+    @WorkerFactoryKey(RatesRefreshWorker::class)
+    interface Factory : ListenableWorkerFactory {
+        override fun create(
+            context: Context,
+            workerParameters: WorkerParameters
+        ): RatesRefreshWorker
     }
 }
