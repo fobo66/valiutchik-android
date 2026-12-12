@@ -21,7 +21,10 @@ import androidx.work.ListenableWorker
 import androidx.work.WorkManager
 import com.slack.circuit.foundation.Circuit
 import com.slack.circuit.runtime.presenter.Presenter
+import com.slack.circuit.runtime.screen.CircuitSaver
 import com.slack.circuit.runtime.ui.Ui
+import com.slack.circuit.serialization.CircuitSerializerRegistration
+import com.slack.circuit.serialization.SerializableCircuitSaver
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.DependencyGraph
 import dev.zacsweers.metro.Multibinds
@@ -51,14 +54,22 @@ interface AppGraph :
 
     val metroWorkerFactory: MetroWorkerFactory
 
+    val circuitSaver: CircuitSaver
+
+    @Provides
+    fun provideCircuitSaver(registrations: Set<CircuitSerializerRegistration>): CircuitSaver =
+        SerializableCircuitSaver(registrations)
+
     @Provides
     @SingleIn(AppScope::class)
     fun provideCircuit(
         presenterFactories: Set<Presenter.Factory>,
-        uiFactories: Set<Ui.Factory>
+        uiFactories: Set<Ui.Factory>,
+        circuitSaver: CircuitSaver
     ): Circuit = Circuit.Builder()
         .addPresenterFactories(presenterFactories)
         .addUiFactories(uiFactories)
+        .setCircuitSaver(circuitSaver)
         .build()
 
     @Suppress("InjectDispatcher") // duh

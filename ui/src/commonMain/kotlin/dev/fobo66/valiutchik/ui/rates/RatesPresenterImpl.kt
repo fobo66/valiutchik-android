@@ -27,7 +27,7 @@ import com.slack.circuit.foundation.onNavEvent
 import com.slack.circuit.retained.produceRetainedState
 import com.slack.circuit.retained.rememberRetained
 import com.slack.circuit.runtime.Navigator
-import com.slack.circuit.runtime.presenter.Presenter
+import dev.fobo66.valiutchik.presentation.RatesPresenter
 import dev.fobo66.valiutchik.presentation.entity.RatesScreen
 import dev.fobo66.valiutchik.presentation.entity.RatesScreenEvent
 import dev.zacsweers.metro.AppScope
@@ -44,12 +44,12 @@ import kotlinx.collections.immutable.toPersistentList
 import kotlinx.coroutines.launch
 
 @AssistedInject
-class RatesPresenter(
+class RatesPresenterImpl(
     @Assisted private val navigator: Navigator,
     private val ratesInteractor: RatesInteractor,
     private val copyCurrencyRateToClipboard: CopyCurrencyRateToClipboard,
     private val findBankOnMap: FindBankOnMap
-) : Presenter<RatesScreen.State> {
+) : RatesPresenter {
     @Composable
     override fun present(): RatesScreen.State {
         val scope = rememberCoroutineScope()
@@ -97,6 +97,6 @@ class RatesPresenter(
     @CircuitInject(RatesScreen::class, AppScope::class)
     @AssistedFactory
     interface Factory {
-        fun create(navigator: Navigator): RatesPresenter
+        fun create(navigator: Navigator): RatesPresenterImpl
     }
 }

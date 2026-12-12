@@ -111,6 +111,7 @@ dependencies {
     // compose
     implementation(libs.circuit.runtime)
     implementation(libs.circuit.foundation)
+    implementation(libs.circuit.serialization)
     implementation(libs.kotlinx.serialization)
     implementation(libs.compose.ui)
     implementation(libs.compose.xr)
