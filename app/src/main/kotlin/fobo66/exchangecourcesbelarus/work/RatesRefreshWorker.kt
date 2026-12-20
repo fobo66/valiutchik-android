@@ -25,6 +25,7 @@ import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedFactory
 import dev.zacsweers.metro.AssistedInject
 import dev.zacsweers.metro.ContributesIntoMap
+import fobo66.exchangecourcesbelarus.entity.RatesState
 import fobo66.exchangecourcesbelarus.entity.appStateStore
 import fobo66.exchangecourcesbelarus.ui.widget.CurrencyWidget
 import fobo66.valiutchik.domain.entities.RefreshException
@@ -68,8 +69,8 @@ class RatesRefreshWorker(
 
     private suspend fun updateWidgets() {
         val rates = loadExchangeRates().first()
-        applicationContext.appStateStore.updateData { state ->
-            state.copy(rates = rates)
+        applicationContext.appStateStore.updateData {
+            RatesState(rates)
         }
 
         CurrencyWidget().updateAll(applicationContext)
