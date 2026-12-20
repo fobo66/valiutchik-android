@@ -1,5 +1,5 @@
 /*
- *    Copyright 2025 Andrey Mukamolov
+ *    Copyright 2026 Andrey Mukamolov
  *
  *    Licensed under the Apache License, Version 2.0 (the "License");
  *    you may not use this file except in compliance with the License.
@@ -27,6 +27,7 @@ import androidx.work.workDataOf
 import com.google.common.truth.Truth.assertThat
 import dev.fobo66.domain.testing.fake.FakeForceRefreshExchangeRates
 import dev.fobo66.domain.testing.fake.FakeForceRefreshExchangeRatesForDefaultCity
+import dev.fobo66.domain.testing.fake.FakeLoadExchangeRates
 import fobo66.exchangecourcesbelarus.work.RatesRefreshWorker
 import fobo66.exchangecourcesbelarus.work.WORKER_ARG_LOCATION_AVAILABLE
 import kotlinx.coroutines.test.runTest
@@ -34,6 +35,7 @@ import org.junit.Test
 
 @SmallTest
 class RatesRefreshWorkerTest {
+    private val loadExchangeRates = FakeLoadExchangeRates()
     private val forceRefreshExchangeRates = FakeForceRefreshExchangeRates()
     private val forceRefreshExchangeRatesForDefaultCity =
         FakeForceRefreshExchangeRatesForDefaultCity()
@@ -71,6 +73,7 @@ class RatesRefreshWorkerTest {
                     workerClassName: String,
                     workerParameters: WorkerParameters
                 ): ListenableWorker = RatesRefreshWorker(
+                    loadExchangeRates,
                     forceRefreshExchangeRates,
                     forceRefreshExchangeRatesForDefaultCity,
                     appContext,
