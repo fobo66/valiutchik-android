@@ -16,11 +16,17 @@
 
 package fobo66.exchangecourcesbelarus.ui.widget
 
+import android.Manifest.permission
 import android.content.Context
+import android.content.pm.PackageManager
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.core.content.ContextCompat
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.LocalContext
@@ -44,7 +50,6 @@ import fobo66.valiutchik.domain.entities.BestCurrencyRate
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
-import kotlinx.coroutines.flow.map
 
 class CurrencyWidget : GlanceAppWidget() {
 
@@ -53,15 +58,26 @@ class CurrencyWidget : GlanceAppWidget() {
 
     override suspend fun provideGlance(context: Context, id: GlanceId): Nothing {
         provideContent {
-            val rates by context.appStateStore.data.map { it.rates.toImmutableList() }
-                .collectAsState(persistentListOf())
+            var rates by remember(id) {
+                mutableStateOf(emptyList<BestCurrencyRate>().toImmutableList())
+            }
+
+            LaunchedEffect(id) {
+                val state = context.appStateStore.fetchCurrentData()
+                rates = state.rates.toImmutableList()
+            }
 
             ValiutchikWidgetTheme {
                 CurrencyWidgetContent(
                     rates = rates,
                     onTitleBarActionClick = {
+                        val isLocationAvailable = ContextCompat.checkSelfPermission(
+                            context,
+                            permission.ACCESS_COARSE_LOCATION
+                        ) == PackageManager.PERMISSION_GRANTED
                         val constraints = buildConstraints()
-                        val ratesRefreshRequest = buildRatesRefreshRequest(constraints)
+                        val ratesRefreshRequest =
+                            buildRatesRefreshRequest(constraints, isLocationAvailable)
                         WorkManager.getInstance(context).enqueue(ratesRefreshRequest)
                     }
                 )
