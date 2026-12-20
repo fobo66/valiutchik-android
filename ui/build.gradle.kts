@@ -14,11 +14,6 @@
  *    limitations under the License.
  */
 
-@file:OptIn(ExperimentalWasmDsl::class, ExperimentalMetroGradleApi::class)
-
-import dev.zacsweers.metro.gradle.ExperimentalMetroGradleApi
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
-
 plugins {
     id("buildlogic.library-conventions")
     alias(libs.plugins.android.lint)
@@ -64,9 +59,6 @@ kotlin {
                 implementation(libs.compose.material.adaptive.layout)
                 implementation(libs.compose.material.adaptive.navigation)
                 implementation(libs.metrox.viewmodel.compose)
-                implementation(libs.circuit.foundation)
-                implementation(libs.circuit.runtime)
-                implementation(libs.circuit.adaptive)
             }
         }
 
@@ -111,10 +103,6 @@ kotlin {
             }
         }
     }
-}
-
-metro {
-    enableCircuitCodegen = true
 }
 
 detekt {

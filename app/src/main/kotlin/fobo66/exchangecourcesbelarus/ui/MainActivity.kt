@@ -21,11 +21,9 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.ReportDrawn
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import com.slack.circuit.foundation.Circuit
-import com.slack.circuit.foundation.CircuitCompositionLocals
+import androidx.core.view.WindowCompat
 import dev.fobo66.valiutchik.ui.main.MainContent
 import dev.fobo66.valiutchik.ui.theme.AppTheme
 import dev.zacsweers.metro.AppScope
@@ -39,23 +37,18 @@ import dev.zacsweers.metrox.viewmodel.MetroViewModelFactory
 @ContributesIntoMap(AppScope::class, binding<Activity>())
 @ActivityKey
 @Inject
-class MainActivity(private val metroVmf: MetroViewModelFactory, private val circuit: Circuit) :
-    ComponentActivity() {
+class MainActivity(private val metroVmf: MetroViewModelFactory) : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
-
-        enableEdgeToEdge()
+        WindowCompat.enableEdgeToEdge(window)
 
         setContent {
             AppTheme {
                 CompositionLocalProvider(LocalMetroViewModelFactory provides metroVmf) {
-                    CircuitCompositionLocals(circuit) {
-                        MainContent()
-                    }
-
-                    ReportDrawn()
+                    MainContent()
                 }
+                ReportDrawn()
             }
         }
     }
