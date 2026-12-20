@@ -79,6 +79,7 @@ fun OpenSourceLicense(
 ) {
     ListItem(
         modifier = modifier,
+        enabled = item.url != null,
         onClick = {
             item.url?.let {
                 onItemClick(it)
