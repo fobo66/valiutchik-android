@@ -1,6 +1,0 @@
-<component name="ArtifactManager">
-  <artifact type="jar" name="data-testing-js">
-    <output-path>$PROJECT_DIR$/data-testing/build/libs</output-path>
-    <root id="archive" name="data-testing-js.jar" />
-  </artifact>
-</component>

@@ -54,14 +54,4 @@ kotlin {
             }
         }
     }
-
-    wasmJs {
-        browser {
-            testTask {
-                useKarma {
-                    useFirefoxHeadless()
-                }
-            }
-        }
-    }
 }
