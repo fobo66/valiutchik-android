@@ -54,4 +54,12 @@ kotlin {
             }
         }
     }
+
+    wasmJs {
+        browser {
+            testTask {
+                useKarma()
+            }
+        }
+    }
 }
