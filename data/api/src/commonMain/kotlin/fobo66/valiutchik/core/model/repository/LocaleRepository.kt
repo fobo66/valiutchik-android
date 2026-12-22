@@ -16,6 +16,7 @@
 
 package fobo66.valiutchik.core.model.repository
 
+import dev.fobo66.valiutchik.core.db.City
 import fobo66.valiutchik.core.entities.BestCourse
 import fobo66.valiutchik.core.entities.LanguageTag
 import kotlinx.coroutines.flow.Flow
@@ -48,4 +49,9 @@ interface LocaleRepository {
      * Format currency symbol into human-readable form
      */
     fun formatCurrencySymbol(rate: BestCourse, languageTag: LanguageTag): String
+
+    /**
+     * Resolve city name suitable for the locale
+     */
+    fun formatCityName(city: City, languageTag: LanguageTag): String
 }

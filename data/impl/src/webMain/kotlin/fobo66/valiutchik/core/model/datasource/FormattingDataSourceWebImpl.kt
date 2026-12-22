@@ -18,6 +18,7 @@ package fobo66.valiutchik.core.model.datasource
 
 import androidx.collection.ScatterMap
 import androidx.collection.mutableScatterMapOf
+import dev.fobo66.valiutchik.core.db.City
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
@@ -25,8 +26,10 @@ import doist.x.normalize.Form
 import doist.x.normalize.normalize
 import fobo66.valiutchik.core.entities.LanguageTag
 
-internal const val LANGUAGE_BELARUSIAN = "be-BY"
-internal const val LANGUAGE_PASSTHROUGH = "ru-RU"
+internal const val LANGUAGE_BELARUSIAN = "be"
+internal const val LANGUAGE_BELARUSIAN_VARIANT = "be-BY"
+internal const val LANGUAGE_PASSTHROUGH = "ru"
+internal const val LANGUAGE_PASSTHROUGH_VARIANT = "ru-RU"
 
 @OptIn(ExperimentalWasmJsInterop::class)
 private fun formatCurrency(value: Double, language: String): String = js(
@@ -64,6 +67,7 @@ class FormattingDataSourceWebImpl : FormattingDataSource {
             "и" to "і"
         )
     }
+
     private val cyrillicToLatinFirstAssociations: ScatterMap<String, String> by lazy(
         LazyThreadSafetyMode.NONE
     ) {
@@ -140,6 +144,15 @@ class FormattingDataSourceWebImpl : FormattingDataSource {
         )
     }
 
+    override fun formatCityName(
+        city: City,
+        languageTag: LanguageTag
+    ): String = when (languageTag) {
+        LANGUAGE_BELARUSIAN, LANGUAGE_BELARUSIAN_VARIANT -> city.belName
+        LANGUAGE_PASSTHROUGH, LANGUAGE_PASSTHROUGH_VARIANT -> city.rusName
+        else -> city.name
+    }
+
     override fun formatCurrencyValue(value: Double, languageTag: LanguageTag): String =
         formatCurrency(value, languageTag)
 
@@ -154,11 +167,11 @@ class FormattingDataSourceWebImpl : FormattingDataSource {
 
     override fun formatBankName(name: String, languageTag: LanguageTag): String =
         when (languageTag) {
-            LANGUAGE_PASSTHROUGH -> {
+            LANGUAGE_PASSTHROUGH, LANGUAGE_BELARUSIAN_VARIANT -> {
                 name
             }
 
-            LANGUAGE_BELARUSIAN -> {
+            LANGUAGE_BELARUSIAN, LANGUAGE_BELARUSIAN_VARIANT -> {
                 cyrillicToBelarusian(name)
             }
 
@@ -193,7 +206,7 @@ class FormattingDataSourceWebImpl : FormattingDataSource {
         val latinString = buildString {
             var isWordBoundary = false
 
-            for ((i, currentChar) in normalizedInput.withIndex()) {
+            for ([i, currentChar] in normalizedInput.withIndex()) {
                 val isUpperCaseOrWhatever = currentChar == currentChar.uppercaseChar()
                 val currentCharLowercase = currentChar.lowercase()
 

@@ -39,11 +39,7 @@ class LoadDefaultCityPreferenceValuesImpl(
             preferenceRepository.observeCities()
                 .map { cities ->
                     cities.map { city ->
-                        val label = when (languageTag) {
-                            "be-BY" -> city.belName
-                            "ru-RU" -> city.rusName
-                            else -> city.name
-                        }
+                        val label = localeRepository.formatCityName(city, languageTag)
 
                         CityPreference(label = label, preferenceValue = city.id)
                     }

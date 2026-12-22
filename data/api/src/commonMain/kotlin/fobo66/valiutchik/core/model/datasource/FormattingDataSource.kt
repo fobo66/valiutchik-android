@@ -16,6 +16,7 @@
 
 package fobo66.valiutchik.core.model.datasource
 
+import dev.fobo66.valiutchik.core.db.City
 import fobo66.valiutchik.core.entities.LanguageTag
 
 const val LANG_BELARUSIAN = "bel"
@@ -49,4 +50,9 @@ interface FormattingDataSource {
      * Clean up all the unnecessary parts from the bank name
      */
     fun formatBankName(name: String, languageTag: LanguageTag): String
+
+    /**
+     * Resolve correct city name from locale
+     */
+    fun formatCityName(city: City, languageTag: LanguageTag): String
 }

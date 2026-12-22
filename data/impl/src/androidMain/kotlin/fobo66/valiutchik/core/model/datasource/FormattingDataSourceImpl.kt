@@ -21,10 +21,12 @@ import android.icu.text.PluralRules
 import android.icu.text.Transliterator
 import android.icu.util.Currency
 import android.icu.util.ULocale
+import dev.fobo66.valiutchik.core.db.City
 import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
 import fobo66.valiutchik.core.entities.LanguageTag
+import io.github.aakira.napier.Napier
 import kotlin.LazyThreadSafetyMode.NONE
 
 @Inject
@@ -53,6 +55,15 @@ class FormattingDataSourceImpl : FormattingDataSource {
                 name,
                 languageCode
             )
+        }
+    }
+
+    override fun formatCityName(city: City, languageTag: LanguageTag): String {
+        Napier.d { "Processing city ${city.name} values for $languageTag locale" }
+        return when (languageTag) {
+            LANG_BELARUSIAN -> city.belName
+            LANG_RU -> city.rusName
+            else -> city.name
         }
     }
 
