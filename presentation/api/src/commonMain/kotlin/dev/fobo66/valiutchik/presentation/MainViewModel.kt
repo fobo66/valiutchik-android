@@ -27,7 +27,10 @@ abstract class MainViewModel : ViewModel() {
     abstract val screenState: StateFlow<MainScreenState>
 
     abstract fun findOnMap(bankName: CharSequence): Boolean
+
     abstract fun manualRefresh()
+
     abstract fun handleLocationPermission(permissionGranted: Boolean)
+
     abstract suspend fun copyToClipboard(currencyValue: CharSequence)
 }

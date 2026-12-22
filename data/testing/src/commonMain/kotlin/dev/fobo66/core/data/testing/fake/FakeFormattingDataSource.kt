@@ -16,6 +16,7 @@
 
 package dev.fobo66.core.data.testing.fake
 
+import dev.fobo66.valiutchik.core.db.City
 import fobo66.valiutchik.core.entities.LanguageTag
 import fobo66.valiutchik.core.model.datasource.FormattingDataSource
 
@@ -33,4 +34,6 @@ class FakeFormattingDataSource : FormattingDataSource {
         currencyCode
 
     override fun formatBankName(name: String, languageTag: LanguageTag): String = name
+
+    override fun formatCityName(city: City, languageTag: LanguageTag): String = city.name
 }

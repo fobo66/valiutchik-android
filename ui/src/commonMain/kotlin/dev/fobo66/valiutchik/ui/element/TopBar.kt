@@ -1,5 +1,5 @@
 /*
- *    Copyright 2025 Andrey Mukamolov
+ *    Copyright 2026 Andrey Mukamolov
  *
  *    Licensed under the Apache License, Version 2.0 (the "License");
  *    you may not use this file except in compliance with the License.
@@ -42,8 +42,8 @@ import valiutchik.ui.generated.resources.ic_settings
 import valiutchik.ui.generated.resources.toolbar_action_more
 import valiutchik.ui.generated.resources.topbar_description_back
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
+@OptIn(ExperimentalMaterial3Api::class)
 fun PrimaryTopBar(
     title: String,
     onAboutClick: () -> Unit,
@@ -111,8 +111,8 @@ fun PrimaryTopBar(
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
+@OptIn(ExperimentalMaterial3Api::class)
 fun SecondaryTopBar(title: String, onBackClick: () -> Unit, modifier: Modifier = Modifier) {
     TopAppBar(
         navigationIcon = {
@@ -133,8 +133,8 @@ fun SecondaryTopBar(title: String, onBackClick: () -> Unit, modifier: Modifier =
     )
 }
 
-@Preview
 @Composable
+@Preview
 private fun PrimaryTopbarPreview() {
     AppTheme {
         PrimaryTopBar(
@@ -148,8 +148,8 @@ private fun PrimaryTopbarPreview() {
     }
 }
 
-@Preview
 @Composable
+@Preview
 private fun TertiaryTopbarPreview() {
     AppTheme {
         SecondaryTopBar(

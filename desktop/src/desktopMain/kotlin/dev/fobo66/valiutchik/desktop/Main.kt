@@ -16,26 +16,23 @@
 
 package dev.fobo66.valiutchik.desktop
 
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.window.singleWindowApplication
-import dev.fobo66.valiutchik.desktop.di.dispatchersModule
+import dev.fobo66.valiutchik.desktop.di.AppGraph
 import dev.fobo66.valiutchik.desktop.log.JvmAntilog
-import dev.fobo66.valiutchik.presentation.di.viewModelsModule
 import dev.fobo66.valiutchik.ui.main.MainContent
 import dev.fobo66.valiutchik.ui.theme.AppTheme
-import fobo66.valiutchik.api.di.apiModule
-import fobo66.valiutchik.core.di.repositoriesModule
-import fobo66.valiutchik.domain.di.domainModule
-import fobo66.valiutchik.domain.di.refreshModule
+import dev.zacsweers.metro.createGraph
+import dev.zacsweers.metrox.viewmodel.LocalMetroViewModelFactory
 import io.github.aakira.napier.Napier
 import kotlinx.coroutines.runBlocking
 import org.jetbrains.compose.resources.getString
-import org.koin.compose.KoinApplication
-import org.koin.dsl.koinConfiguration
 import valiutchik.desktop.generated.resources.Res
 import valiutchik.desktop.generated.resources.app_name
 
 fun main() = runBlocking {
+    val appGraph = createGraph<AppGraph>()
     singleWindowApplication(
         title = getString(Res.string.app_name)
     ) {
@@ -43,22 +40,10 @@ fun main() = runBlocking {
             Napier.base(JvmAntilog())
         }
 
-        KoinApplication(
-            configuration = koinConfiguration(declaration = {
-                modules(
-                    viewModelsModule,
-                    domainModule,
-                    apiModule,
-                    repositoriesModule,
-                    refreshModule,
-                    dispatchersModule
-                )
-            }),
-            content = {
-                AppTheme {
-                    MainContent()
-                }
+        AppTheme {
+            CompositionLocalProvider(LocalMetroViewModelFactory provides appGraph.metroVmf) {
+                MainContent()
             }
-        )
+        }
     }
 }

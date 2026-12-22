@@ -16,6 +16,7 @@
 
 package dev.fobo66.core.data.testing.fake
 
+import dev.fobo66.valiutchik.core.db.City
 import fobo66.valiutchik.core.entities.BestCourse
 import fobo66.valiutchik.core.entities.LanguageTag
 import fobo66.valiutchik.core.model.repository.LocaleRepository
@@ -38,4 +39,6 @@ class FakeLocaleRepository : LocaleRepository {
 
     override fun formatCurrencySymbol(rate: BestCourse, languageTag: LanguageTag): String =
         rate.currencyName
+
+    override fun formatCityName(city: City, languageTag: LanguageTag): String = city.name
 }

@@ -18,6 +18,6 @@ package dev.fobo66.valiutchik.ui.element
 
 import androidx.compose.material3.adaptive.navigation.ThreePaneScaffoldNavigator
 
-@OptIn(markerClass = [androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi::class])
 @androidx.compose.runtime.Composable
+@OptIn(markerClass = [androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi::class])
 actual fun PanelsBackHandler(navigator: ThreePaneScaffoldNavigator<Any>) = Unit

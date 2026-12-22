@@ -30,8 +30,8 @@ import org.junit.jupiter.api.extension.ExtendWith
 import org.robolectric.annotation.Config
 import tech.apter.junit.jupiter.robolectric.RobolectricExtension
 
-@ExtendWith(RobolectricExtension::class)
 @Config(sdk = [Build.VERSION_CODES.BAKLAVA])
+@ExtendWith(RobolectricExtension::class)
 class ActionListLayoutTest {
     @Test
     fun `title is shown`() = runGlanceAppWidgetUnitTest {

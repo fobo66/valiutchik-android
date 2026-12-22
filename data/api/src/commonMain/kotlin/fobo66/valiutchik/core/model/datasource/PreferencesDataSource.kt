@@ -23,7 +23,10 @@ import kotlinx.coroutines.flow.Flow
  */
 interface PreferencesDataSource {
     fun observeLong(key: String, defaultValue: Long): Flow<Long>
+
     fun observeFloat(key: String, defaultValue: Float): Flow<Float>
+
     suspend fun saveLong(key: String, value: Long)
+
     suspend fun saveFloat(key: String, value: Float)
 }

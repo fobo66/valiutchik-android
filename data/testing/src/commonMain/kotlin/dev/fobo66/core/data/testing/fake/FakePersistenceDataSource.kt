@@ -32,15 +32,19 @@ class FakePersistenceDataSource : PersistenceDataSource {
     var isDeleted = false
 
     override suspend fun loadOldRates(): List<Rate> = emptyList()
+
     override fun loadCurrencies(): Flow<List<Currency>> = flowOf(emptyList())
 
     override fun readBestBuyCourses(): Flow<List<LoadBestBuyRates>> = emptyFlow()
+
     override suspend fun saveCities(cities: Set<City>) {
         isSaved = true
     }
 
     override fun readBestSellCourses(): Flow<List<LoadBestSellRates>> = emptyFlow()
+
     override fun readCities(): Flow<List<City>> = flowOf(emptyList())
+
     override suspend fun findCityIdByName(name: String): Long = 2L
 
     override suspend fun saveRates(rates: Set<Rate>) {

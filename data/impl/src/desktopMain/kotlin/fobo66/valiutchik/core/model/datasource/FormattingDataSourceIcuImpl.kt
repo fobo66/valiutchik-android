@@ -21,9 +21,20 @@ import com.ibm.icu.text.PluralRules
 import com.ibm.icu.text.Transliterator
 import com.ibm.icu.util.Currency
 import com.ibm.icu.util.ULocale
+import dev.fobo66.valiutchik.core.db.City
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.Inject
 import fobo66.valiutchik.core.entities.LanguageTag
 import kotlin.LazyThreadSafetyMode.NONE
 
+private const val LANGUAGE_TAG_BELARUSIAN = "be"
+private const val LANGUAGE_TAG_BELARUSIAN_VARIANT = "be-Latn-BY"
+private const val LANGUAGE_TAG_PASSTHROUGH = "ru"
+private const val LANGUAGE_TAG_PASSTHROUGH_VARIANT = "ru-RU"
+
+@ContributesBinding(AppScope::class)
+@Inject
 class FormattingDataSourceIcuImpl : FormattingDataSource {
     private val targetCurrency: Currency by lazy(NONE) {
         Currency.getInstance(BYN)
@@ -50,6 +61,12 @@ class FormattingDataSourceIcuImpl : FormattingDataSource {
                 languageCode
             )
         }
+    }
+
+    override fun formatCityName(city: City, languageTag: LanguageTag): String = when (languageTag) {
+        LANG_BELARUSIAN, LANGUAGE_TAG_BELARUSIAN, LANGUAGE_TAG_BELARUSIAN_VARIANT -> city.belName
+        LANG_RU, LANGUAGE_TAG_PASSTHROUGH, LANGUAGE_TAG_PASSTHROUGH_VARIANT -> city.rusName
+        else -> city.name
     }
 
     override fun formatCurrencyName(

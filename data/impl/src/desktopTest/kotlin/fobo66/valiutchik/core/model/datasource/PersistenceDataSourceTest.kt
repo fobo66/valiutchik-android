@@ -33,11 +33,10 @@ import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.DateTimeUnit
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.minus
 import kotlinx.datetime.toLocalDateTime
 
@@ -65,13 +64,11 @@ class PersistenceDataSourceTest {
         ioDispatcher.close()
     }
 
-    @OptIn(ExperimentalTime::class)
     private val date =
-        Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date.toString()
+        Clock.System.now().toLocalDateTime(TimeZoneContext.System.currentTimeZone()).date.toString()
 
-    @OptIn(ExperimentalTime::class)
     private val oldDate =
-        Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()).date.minus(
+        Clock.System.now().toLocalDateTime(TimeZoneContext.System.currentTimeZone()).date.minus(
             3,
             DateTimeUnit.MONTH
         ).toString()

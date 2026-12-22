@@ -1,5 +1,5 @@
 /*
- *    Copyright 2025 Andrey Mukamolov
+ *    Copyright 2026 Andrey Mukamolov
  *
  *    Licensed under the Apache License, Version 2.0 (the "License");
  *    you may not use this file except in compliance with the License.
@@ -22,8 +22,8 @@ import androidx.compose.material3.adaptive.navigation.ThreePaneScaffoldNavigator
 import androidx.compose.material3.adaptive.navigation.ThreePaneScaffoldPredictiveBackHandler
 import androidx.compose.runtime.Composable
 
-@OptIn(markerClass = [ExperimentalMaterial3AdaptiveApi::class])
 @Composable
+@OptIn(markerClass = [ExperimentalMaterial3AdaptiveApi::class])
 actual fun PanelsBackHandler(navigator: ThreePaneScaffoldNavigator<Any>) {
     ThreePaneScaffoldPredictiveBackHandler(
         navigator = navigator,

@@ -1,5 +1,5 @@
 /*
- *    Copyright 2025 Andrey Mukamolov
+ *    Copyright 2026 Andrey Mukamolov
  *
  *    Licensed under the Apache License, Version 2.0 (the "License");
  *    you may not use this file except in compliance with the License.
@@ -24,12 +24,12 @@ import androidx.glance.preview.Preview
  *
  * https://developer.android.com/design/ui/mobile/guides/widgets/sizing
  */
-@OptIn(ExperimentalGlancePreviewApi::class)
 // Reference devices
+// Min / max sizes
+@OptIn(ExperimentalGlancePreviewApi::class)
 @Preview(widthDp = 172, heightDp = 234) // pixel 6a - smaller phone (2x2 in 4x5 grid - portrait)
 @Preview(widthDp = 172, heightDp = 224) // pixel 7 pro - larger phone (2x2 in 4x5 grid - portrait)
 @Preview(widthDp = 304, heightDp = 229) // Pixel tablet (2x2 in 6x5 grid - landscape)
-// Min / max sizes
 @Preview(widthDp = 109, heightDp = 115) // min handheld
 @Preview(widthDp = 306, heightDp = 276) // max handheld
 @Preview(widthDp = 180, heightDp = 184) // min tablet
@@ -41,12 +41,12 @@ annotation class PreviewSmallWidget
  *
  * https://developer.android.com/design/ui/mobile/guides/widgets/sizing
  */
-@OptIn(ExperimentalGlancePreviewApi::class)
 // Reference devices
+// Min / max sizes
+@OptIn(ExperimentalGlancePreviewApi::class)
 @Preview(widthDp = 360, heightDp = 234) // pixel 6a - smaller phone (4x2 in 4x5 grid - portrait)
 @Preview(widthDp = 360, heightDp = 224) // pixel 7 pro - larger phone (4x2 in 4x5 grid - portrait)
 @Preview(widthDp = 488, heightDp = 229) // Pixel tablet (3x2 in 6x5 grid - landscape)
-// Min / max sizes
 @Preview(widthDp = 245, heightDp = 115) // min handheld
 @Preview(widthDp = 624, heightDp = 276) // max handheld
 @Preview(widthDp = 298, heightDp = 184) // min tablet
@@ -58,12 +58,12 @@ annotation class PreviewMediumWidget
  *
  * https://developer.android.com/design/ui/mobile/guides/widgets/sizing
  */
-@OptIn(ExperimentalGlancePreviewApi::class)
 // Reference devices
+// Min / max sizes
+@OptIn(ExperimentalGlancePreviewApi::class)
 @Preview(widthDp = 360, heightDp = 359) // pixel 6a - smaller phone (4x3 in 4x5 grid - portrait)
 @Preview(widthDp = 360, heightDp = 344) // pixel 7 pro - larger phone (4x3 in 4x5 grid - portrait)
 @Preview(widthDp = 488, heightDp = 352) // Pixel tablet (3x3 in 6x5 grid - landscape)
-// Min / max sizes
 @Preview(widthDp = 245, heightDp = 185) // min handheld
 @Preview(widthDp = 624, heightDp = 422) // max handheld
 @Preview(widthDp = 298, heightDp = 424) // min tablet

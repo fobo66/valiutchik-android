@@ -1,5 +1,5 @@
 /*
- *    Copyright 2025 Andrey Mukamolov
+ *    Copyright 2026 Andrey Mukamolov
  *
  *    Licensed under the Apache License, Version 2.0 (the "License");
  *    you may not use this file except in compliance with the License.
@@ -28,8 +28,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import dev.fobo66.valiutchik.ui.TAG_PROGRESS
 import dev.fobo66.valiutchik.ui.theme.AppTheme
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 fun ProgressIndicator(modifier: Modifier = Modifier) {
     Box(modifier = modifier.fillMaxSize()) {
         LoadingIndicator(
@@ -39,8 +39,8 @@ fun ProgressIndicator(modifier: Modifier = Modifier) {
     }
 }
 
-@Preview
 @Composable
+@Preview
 private fun ProgressIndicatorPreview() {
     AppTheme {
         ProgressIndicator()

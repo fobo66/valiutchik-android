@@ -14,13 +14,11 @@
  *    limitations under the License.
  */
 
-@file:OptIn(ExperimentalWasmDsl::class)
-
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
-
 plugins {
     id("buildlogic.library-conventions")
     alias(libs.plugins.android.lint)
+    alias(libs.plugins.metro)
+    alias(libs.plugins.compose)
 }
 
 kotlin {
@@ -45,6 +43,7 @@ kotlin {
                 implementation(libs.kotlinx.collections)
                 implementation(libs.kotlinx.datetime)
                 implementation(libs.androidx.lifecycle.viewmodel)
+                implementation(libs.metrox.viewmodel)
                 implementation(libs.napier)
             }
         }

@@ -16,6 +16,10 @@
 
 package fobo66.valiutchik.core.model.repository
 
+import dev.fobo66.valiutchik.core.db.City
+import dev.zacsweers.metro.AppScope
+import dev.zacsweers.metro.ContributesBinding
+import dev.zacsweers.metro.Inject
 import fobo66.valiutchik.core.entities.BestCourse
 import fobo66.valiutchik.core.entities.LanguageTag
 import fobo66.valiutchik.core.model.datasource.FormattingDataSource
@@ -23,6 +27,8 @@ import fobo66.valiutchik.core.model.datasource.LocaleDataSource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 
+@ContributesBinding(AppScope::class)
+@Inject
 class LocaleRepositoryImpl(
     private val formattingDataSource: FormattingDataSource,
     private val localeDataSource: LocaleDataSource
@@ -32,6 +38,9 @@ class LocaleRepositoryImpl(
 
     override fun formatCurrencyName(rate: BestCourse, languageTag: LanguageTag): String =
         formattingDataSource.formatCurrencyName(rate.currencyName, rate.multiplier, languageTag)
+
+    override fun formatCityName(city: City, languageTag: LanguageTag): String =
+        formattingDataSource.formatCityName(city, languageTag)
 
     override fun formatCurrencySymbol(rate: BestCourse, languageTag: LanguageTag): String =
         formattingDataSource.formatCurrencySymbol(rate.currencyName, languageTag)

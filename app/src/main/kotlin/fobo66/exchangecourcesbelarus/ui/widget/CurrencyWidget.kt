@@ -16,12 +16,17 @@
 
 package fobo66.exchangecourcesbelarus.ui.widget
 
+import android.Manifest.permission
 import android.content.Context
+import android.content.pm.PackageManager
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.core.content.ContextCompat
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
 import androidx.glance.LocalContext
@@ -31,52 +36,49 @@ import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.provideContent
+import androidx.work.WorkManager
 import dev.fobo66.valiutchik.android.widget.ActionListLayout
 import dev.fobo66.valiutchik.android.widget.PreviewLargeWidget
 import dev.fobo66.valiutchik.android.widget.PreviewMediumWidget
 import dev.fobo66.valiutchik.android.widget.PreviewSmallWidget
 import fobo66.exchangecourcesbelarus.R
+import fobo66.exchangecourcesbelarus.entity.appStateStore
 import fobo66.exchangecourcesbelarus.ui.MainActivity
+import fobo66.exchangecourcesbelarus.work.buildConstraints
+import fobo66.exchangecourcesbelarus.work.buildRatesRefreshRequest
 import fobo66.valiutchik.domain.entities.BestCurrencyRate
-import fobo66.valiutchik.domain.usecases.ForceRefreshExchangeRates
-import fobo66.valiutchik.domain.usecases.LoadExchangeRates
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.launch
-import org.koin.core.component.KoinComponent
-import org.koin.core.component.inject
 
-class CurrencyWidget :
-    GlanceAppWidget(),
-    KoinComponent {
-    private val loadExchangeRates: LoadExchangeRates by inject()
-    private val refreshExchangeRates: ForceRefreshExchangeRates by inject()
+class CurrencyWidget : GlanceAppWidget() {
 
     override val sizeMode: SizeMode
         get() = SizeMode.Exact
 
     override suspend fun provideGlance(context: Context, id: GlanceId): Nothing {
-        val ratesState =
-            loadExchangeRates()
-                .map { it.toImmutableList() }
-
         provideContent {
-            val scope = rememberCoroutineScope()
-            val rates by ratesState
-                .collectAsState(
-                    initial = persistentListOf()
-                )
+            var rates by remember(id) {
+                mutableStateOf(emptyList<BestCurrencyRate>().toImmutableList())
+            }
+
+            LaunchedEffect(id) {
+                val state = context.appStateStore.fetchCurrentData()
+                rates = state.rates.toImmutableList()
+            }
 
             ValiutchikWidgetTheme {
                 CurrencyWidgetContent(
                     rates = rates,
                     onTitleBarActionClick = {
-                        scope.launch {
-                            refreshExchangeRates()
-                            update(context, id)
-                        }
+                        val isLocationAvailable = ContextCompat.checkSelfPermission(
+                            context,
+                            permission.ACCESS_COARSE_LOCATION
+                        ) == PackageManager.PERMISSION_GRANTED
+                        val constraints = buildConstraints()
+                        val ratesRefreshRequest =
+                            buildRatesRefreshRequest(constraints, isLocationAvailable)
+                        WorkManager.getInstance(context).enqueue(ratesRefreshRequest)
                     }
                 )
             }
@@ -84,15 +86,10 @@ class CurrencyWidget :
     }
 
     override suspend fun providePreview(context: Context, widgetCategory: Int) {
-        val ratesState =
-            loadExchangeRates()
-                .map { it.toImmutableList() }
-
         provideContent {
             ValiutchikWidgetTheme {
-                val rates by ratesState.collectAsState(initial = persistentListOf())
                 CurrencyWidgetContent(
-                    rates = rates,
+                    rates = persistentListOf(),
                     onTitleBarActionClick = {}
                 )
             }
@@ -146,10 +143,10 @@ class CurrencyAppWidgetReceiver : GlanceAppWidgetReceiver() {
         get() = CurrencyWidget()
 }
 
-@PreviewSmallWidget
-@PreviewMediumWidget
-@PreviewLargeWidget
 @Composable
+@PreviewLargeWidget
+@PreviewMediumWidget
+@PreviewSmallWidget
 private fun CurrencyWidgetPreview() {
     ValiutchikWidgetTheme {
         CurrencyWidgetContent(

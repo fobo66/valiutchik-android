@@ -29,8 +29,8 @@ import kotlin.test.Test
 import kotlin.test.assertTrue
 import kotlinx.collections.immutable.persistentListOf
 
-@SmallTest
 @OptIn(ExperimentalTestApi::class)
+@SmallTest
 class MainScreenTest {
     @Test
     fun emptyList() = runComposeUiTest {

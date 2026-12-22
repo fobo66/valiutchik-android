@@ -18,7 +18,7 @@ plugins {
     id("buildlogic.library-conventions")
     id("buildlogic.secrets-conventions")
     alias(libs.plugins.kotlin.serialization)
-    alias(libs.plugins.koin.compiler)
+    alias(libs.plugins.metro)
 }
 
 kotlin {
@@ -29,9 +29,8 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
-                implementation(project(":api:impl"))
-
-                implementation(libs.koin.core)
+                api(project(":api:api"))
+                api(project(":api:impl"))
 
                 implementation(libs.ktor.client)
                 implementation(libs.ktor.auth)
@@ -67,12 +66,6 @@ kotlin {
         commonTest {
             dependencies {
                 implementation(kotlin("test"))
-            }
-        }
-
-        named("desktopTest") {
-            dependencies {
-                implementation(libs.koin.test)
             }
         }
     }

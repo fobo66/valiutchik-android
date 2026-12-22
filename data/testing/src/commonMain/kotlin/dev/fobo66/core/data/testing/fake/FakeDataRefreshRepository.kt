@@ -20,6 +20,7 @@ import fobo66.valiutchik.core.model.repository.DataRefreshRepository
 
 class FakeDataRefreshRepository : DataRefreshRepository {
     var isRefreshed = false
+
     override suspend fun refresh() {
         isRefreshed = true
     }

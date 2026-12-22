@@ -1,5 +1,5 @@
 /*
- *    Copyright 2025 Andrey Mukamolov
+ *    Copyright 2026 Andrey Mukamolov
  *
  *    Licensed under the Apache License, Version 2.0 (the "License");
  *    you may not use this file except in compliance with the License.
@@ -17,21 +17,23 @@
 package dev.fobo66.valiutchik.ui
 
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.onChild
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.test.filters.SmallTest
 import dev.fobo66.valiutchik.presentation.entity.LicensesState
 import dev.fobo66.valiutchik.ui.licenses.OpenSourceLicensesScreen
 import fobo66.valiutchik.domain.entities.OpenSourceLicense
 import kotlin.test.Test
+import kotlin.test.assertEquals
 import kotlinx.collections.immutable.persistentListOf
 
-@SmallTest
 @OptIn(ExperimentalTestApi::class)
+@SmallTest
 class LicensesScreenTest {
     @Test
     fun showLoading() = runComposeUiTest {
@@ -68,26 +70,24 @@ class LicensesScreenTest {
     }
 
     @Test
-    fun canClickWhenUrlIsAvailable() = runComposeUiTest {
+    fun clickingAnEnabledLicenseRowOpensItsUrl() = runComposeUiTest {
+        val url = "https://example.org/license"
+        val openedUrls = mutableListOf<String>()
         setContent {
             OpenSourceLicensesScreen(
                 licensesState = LicensesState(
-                    persistentListOf(
-                        OpenSourceLicense(
-                            "project",
-                            "test",
-                            "authors",
-                            "test"
-                        )
-                    )
+                    persistentListOf(OpenSourceLicense("project", "test", "authors", url))
                 ),
                 onBackClick = {},
-                onItemClick = {}
+                onItemClick = { openedUrls.add(it) }
             )
         }
+
         onNodeWithTag(TAG_LICENSES_LIST)
             .onChild()
-            .assertHasClickAction()
+            .assertIsEnabled()
+            .performClick()
+        runOnIdle { assertEquals(listOf(url), openedUrls) }
     }
 
     @Test

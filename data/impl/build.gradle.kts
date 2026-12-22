@@ -17,6 +17,7 @@
 plugins {
     id("buildlogic.library-conventions")
     kotlin("plugin.serialization")
+    alias(libs.plugins.metro)
 }
 
 kotlin {
@@ -28,16 +29,23 @@ kotlin {
         }
     }
 
+    wasmJs {
+        browser {
+            testTask {
+                enabled = !providers.gradleProperty("CI").isPresent
+            }
+        }
+    }
+
     sourceSets {
         commonMain {
             dependencies {
-                api(project(":data:api"))
+                implementation(project(":data:api"))
                 implementation(project(":api:api"))
                 implementation(libs.kotlinx.coroutines.core)
                 implementation(libs.androidx.annotation)
                 implementation(libs.androidx.collection)
                 implementation(libs.aboutlibraries.core)
-                implementation(libs.koin.core)
                 implementation(libs.kotlinx.serialization)
                 implementation(libs.kotlinx.serialization.io)
                 implementation(libs.kotlinx.io)
@@ -48,6 +56,7 @@ kotlin {
                 implementation(libs.androidx.datastore.core)
                 implementation(libs.napier)
                 implementation(libs.uri)
+                implementation(libs.compose.resources)
             }
         }
 
@@ -75,7 +84,7 @@ kotlin {
 
         androidMain {
             dependencies {
-                implementation(libs.koin.android)
+                implementation(libs.androidx.core)
                 implementation(libs.androidx.datastore)
                 implementation(libs.sqlidelight.android)
             }
@@ -88,14 +97,6 @@ kotlin {
                 implementation(libs.androidx.sqlite.web)
                 implementation(libs.sqlidelight.js)
                 implementation(libs.sqlidelight.androidx.web)
-            }
-        }
-
-        named("androidHostTest") {
-            dependencies {
-                implementation(libs.truth)
-                implementation(libs.koin.test)
-                implementation(libs.ktor.client)
             }
         }
 

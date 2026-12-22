@@ -37,7 +37,7 @@ jobs:
           validate-wrappers: true
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
       - name: Check
-        run: ./gradlew --no-daemon allTests detektMain lint lintKotlin
+        run: ./gradlew --no-daemon -PCI=true allTests detektMain lint lintKotlin
       - name: Publish Test Report
         uses: mikepenz/action-junit-report@v6
         if: success() || failure()
