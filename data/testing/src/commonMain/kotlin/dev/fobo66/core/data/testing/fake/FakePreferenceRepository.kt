@@ -27,6 +27,7 @@ class FakePreferenceRepository : PreferenceRepository {
     var updateInterval = 3.0f
 
     override fun observeDefaultCityIdPreference(): Flow<Long> = flowOf(defaultCityId)
+
     override fun observeCities(): Flow<List<City>> = emptyFlow()
 
     override fun observeUpdateIntervalPreference(): Flow<Float> = flowOf(updateInterval)

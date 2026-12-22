@@ -70,8 +70,8 @@ import valiutchik.ui.generated.resources.ic_share
 import valiutchik.ui.generated.resources.share_description
 import valiutchik.ui.generated.resources.title_rates
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 fun BestRatesGrid(
     bestCurrencyRates: ImmutableList<BestCurrencyRate>,
     onBestRateClick: (String) -> Unit,
@@ -162,8 +162,8 @@ private fun resolveRatesGridPadding(): PaddingValues {
     )
 }
 
-@OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
+@OptIn(ExperimentalFoundationApi::class, ExperimentalMaterial3ExpressiveApi::class)
 fun BestCurrencyRateCard(
     title: String,
     currencyValue: String,
@@ -225,8 +225,8 @@ fun BestCurrencyRateCard(
     }
 }
 
-@Preview
 @Composable
+@Preview
 private fun BestCurrencyRatesPreview() {
     AppTheme {
         BestRatesGrid(

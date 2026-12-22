@@ -136,7 +136,10 @@ private fun ListPreferenceDialog(
                     contentPadding = ListItemDefaults.ContentPadding,
                     verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap)
                 ) {
-                    itemsIndexed(items = entries.preferenceEntries) { index, (val key, val entryValue = value) ->
+                    itemsIndexed(items = entries.preferenceEntries) {
+                            index,
+                            (val key, val entryValue = value)
+                        ->
                         SegmentedListItem(
                             modifier = Modifier.semantics {
                                 stateDescription = key
@@ -165,7 +168,8 @@ private fun ListPreferenceDialog(
                                     onValueChange(entryValue)
                                     onDismiss()
                                 }
-                            }) {
+                            }
+                        ) {
                             Text(
                                 text = key
                             )
@@ -206,7 +210,7 @@ internal fun SeekBarPreference(
                 sliderState = sliderState,
                 valueRepresentation = { sliderState.value.roundToInt().toString() },
                 onValueChange = { sliderState.value = it },
-                onValueChangeEnd = { onValueChange(sliderState.value) },
+                onValueChangeEnd = { onValueChange(sliderState.value) }
             )
         }
     )
@@ -219,7 +223,7 @@ private fun SeekbarPreferenceSummary(
     onValueChangeEnd: () -> Unit,
     valueRepresentation: () -> String,
     modifier: Modifier = Modifier,
-    enabled: Boolean = true,
+    enabled: Boolean = true
 ) {
     Column(modifier = modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {

@@ -22,8 +22,8 @@ import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
 import kotlinx.browser.window
 
-@Inject
 @ContributesBinding(AppScope::class)
+@Inject
 class IntentDataSourceWebImpl : IntentDataSource {
     override fun resolveIntent(intentUri: Uri): Boolean =
         window.open(url = intentUri.toString(), target = "_blank")?.let {

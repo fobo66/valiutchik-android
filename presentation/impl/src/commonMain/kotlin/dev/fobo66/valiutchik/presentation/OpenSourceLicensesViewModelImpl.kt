@@ -28,9 +28,9 @@ import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.map
 
+@ContributesIntoMap(AppScope::class, binding<ViewModel>())
 @Inject
 @ViewModelKey(OpenSourceLicensesViewModel::class)
-@ContributesIntoMap(AppScope::class, binding<ViewModel>())
 class OpenSourceLicensesViewModelImpl(loadOpenSourceLicenses: LoadOpenSourceLicenses) :
     OpenSourceLicensesViewModel() {
     override val licensesState = loadOpenSourceLicenses()

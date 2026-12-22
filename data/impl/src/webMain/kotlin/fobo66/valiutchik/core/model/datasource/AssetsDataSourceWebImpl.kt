@@ -22,8 +22,8 @@ import dev.zacsweers.metro.Inject
 import kotlinx.io.Buffer
 import kotlinx.io.Source
 
-@Inject
 @ContributesBinding(AppScope::class)
+@Inject
 class AssetsDataSourceWebImpl : AssetsDataSource {
     override fun loadFile(fileName: String): Source = Buffer()
 }

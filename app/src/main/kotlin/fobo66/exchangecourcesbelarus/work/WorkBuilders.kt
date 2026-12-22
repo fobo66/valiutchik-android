@@ -27,14 +27,11 @@ internal const val WORK_RATES_REFRESH = "backgroundRefresh"
 internal const val WORK_DATA_REFRESH = "backgroundDataRefresh"
 internal const val WORK_CLEANUP = "cleanup"
 
-
-
 fun buildConstraints(): Constraints = Constraints
     .Builder()
     .setRequiresBatteryNotLow(true)
     .setRequiredNetworkType(NetworkType.NOT_ROAMING)
     .build()
-
 
 fun buildRatesRefreshRequest(
     constraints: Constraints,

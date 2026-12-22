@@ -24,8 +24,8 @@ import kotlinx.browser.window
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 
-@Inject
 @ContributesBinding(AppScope::class)
+@Inject
 class LocaleDataSourceWebImpl : LocaleDataSource {
 
     @OptIn(ExperimentalWasmJsInterop::class)

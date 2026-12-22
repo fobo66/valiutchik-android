@@ -21,8 +21,8 @@ import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
 import fobo66.valiutchik.core.entities.Location
 
-@Inject
 @ContributesBinding(AppScope::class)
+@Inject
 class LocationDataSourceWebImpl : LocationDataSource {
     override suspend fun resolveLocation(): Location = Location(
         latitude = UNKNOWN_COORDINATE,

@@ -47,8 +47,8 @@ import org.junit.runner.RunWith
  *
  * The minimum required version of androidx.benchmark to generate a baseline profile is 1.2.0.
  **/
-@RunWith(AndroidJUnit4::class)
 @LargeTest
+@RunWith(AndroidJUnit4::class)
 class BaselineProfileGenerator {
 
     @get:Rule

@@ -27,8 +27,8 @@ import dev.zacsweers.metro.Inject
 import io.github.aakira.napier.Napier
 import java.net.URISyntaxException
 
-@Inject
 @ContributesBinding(AppScope::class)
+@Inject
 class IntentDataSourceImpl(private val context: Context) : IntentDataSource {
     override fun resolveIntent(intentUri: Uri): Boolean = try {
         context.startActivity(

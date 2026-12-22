@@ -39,8 +39,8 @@ import valiutchik.ui.generated.resources.title_about
 private const val DESCRIPTION_URL = "https://myfin.by"
 private const val LINK_TEXT = "myfin.by"
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
+@OptIn(ExperimentalMaterial3Api::class)
 fun AboutAppDialog(onDismiss: () -> Unit, modifier: Modifier = Modifier) {
     ModalBottomSheet(
         modifier = modifier,
@@ -80,8 +80,8 @@ fun AboutAppDialog(onDismiss: () -> Unit, modifier: Modifier = Modifier) {
     }
 }
 
-@Preview(showSystemUi = true)
 @Composable
+@Preview(showSystemUi = true)
 private fun AboutAppPreview() {
     AppTheme {
         AboutAppDialog(onDismiss = {})

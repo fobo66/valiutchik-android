@@ -20,6 +20,7 @@ import fobo66.valiutchik.domain.usecases.CleanUpOldRates
 
 class FakeCleanupOldRates : CleanUpOldRates {
     var isCleanedUp = false
+
     override suspend fun invoke() {
         isCleanedUp = true
     }

@@ -26,8 +26,8 @@ import dev.zacsweers.metro.Inject
 
 private const val CLIP_LABEL = "CURRENCY_EXCHANGE_RATE"
 
-@Inject
 @ContributesBinding(AppScope::class)
+@Inject
 class ClipboardDataSourceImpl(private val context: Context) : ClipboardDataSource {
 
     @Suppress("UsePropertyAccessSyntax") // false positive

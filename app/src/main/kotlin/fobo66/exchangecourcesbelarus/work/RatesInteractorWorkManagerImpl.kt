@@ -35,8 +35,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
-@Inject
 @ContributesBinding(AppScope::class)
+@Inject
 class RatesInteractorWorkManagerImpl(
     private val workManager: WorkManager,
     private val loadUpdateIntervalPreference: LoadUpdateIntervalPreference,

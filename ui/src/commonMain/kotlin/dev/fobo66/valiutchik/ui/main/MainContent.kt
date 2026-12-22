@@ -79,8 +79,8 @@ fun MainContent(modifier: Modifier = Modifier) {
     }
 }
 
-@OptIn(ExperimentalMaterial3AdaptiveApi::class)
 @Composable
+@OptIn(ExperimentalMaterial3AdaptiveApi::class)
 fun MainScreenPanels(snackbarHostState: SnackbarHostState, modifier: Modifier = Modifier) {
     val navigator = rememberSupportingPaneScaffoldNavigator(
         adaptStrategies = SupportingPaneScaffoldDefaults.adaptStrategies(

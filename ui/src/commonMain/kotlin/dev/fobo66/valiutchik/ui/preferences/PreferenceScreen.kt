@@ -133,8 +133,8 @@ fun PreferenceScreenContent(
 
 private const val PREVIEW_UPDATE_INTERVAL_VALUE = 3f
 
-@Preview
 @Composable
+@Preview
 private fun PreferenceScreenPreview() {
     AppTheme {
         PreferenceScreen(

@@ -1,5 +1,5 @@
 /*
- *    Copyright 2025 Andrey Mukamolov
+ *    Copyright 2026 Andrey Mukamolov
  *
  *    Licensed under the Apache License, Version 2.0 (the "License");
  *    you may not use this file except in compliance with the License.
@@ -28,8 +28,8 @@ import dev.fobo66.valiutchik.presentation.OpenSourceLicensesViewModel
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalMaterial3AdaptiveApi::class)
 @Composable
+@OptIn(ExperimentalMaterial3AdaptiveApi::class)
 fun OpenSourceLicensesPanel(
     onBack: suspend () -> Unit,
     modifier: Modifier = Modifier,

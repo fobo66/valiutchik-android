@@ -21,8 +21,8 @@ import dev.zacsweers.metro.ContributesBinding
 import dev.zacsweers.metro.Inject
 import fobo66.valiutchik.core.model.repository.ClipboardRepository
 
-@Inject
 @ContributesBinding(AppScope::class)
+@Inject
 class CopyCurrencyRateToClipboardImpl(private val clipboardRepository: ClipboardRepository) :
     CopyCurrencyRateToClipboard {
     override suspend fun invoke(currencyValue: CharSequence) {

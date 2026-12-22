@@ -24,8 +24,8 @@ import kotlinx.io.Source
 import kotlinx.io.asSource
 import kotlinx.io.buffered
 
-@Inject
 @ContributesBinding(AppScope::class)
+@Inject
 class AssetsDataSourceImpl(private val context: Context) : AssetsDataSource {
     override fun loadFile(fileName: String): Source =
         context.assets.open(fileName).asSource().buffered()

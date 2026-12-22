@@ -33,8 +33,8 @@ private const val LANGUAGE_TAG_BELARUSIAN_VARIANT = "be-Latn-BY"
 private const val LANGUAGE_TAG_PASSTHROUGH = "ru"
 private const val LANGUAGE_TAG_PASSTHROUGH_VARIANT = "ru-RU"
 
-@Inject
 @ContributesBinding(AppScope::class)
+@Inject
 class FormattingDataSourceIcuImpl : FormattingDataSource {
     private val targetCurrency: Currency by lazy(NONE) {
         Currency.getInstance(BYN)

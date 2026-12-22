@@ -24,8 +24,8 @@ import fobo66.valiutchik.core.entities.LanguageTag
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 
-@Inject
 @ContributesBinding(AppScope::class)
+@Inject
 class LocaleDataSourceJvmImpl : LocaleDataSource {
     override val locale: Flow<LanguageTag> = flowOf(ULocale.getDefault().toLanguageTag())
 }

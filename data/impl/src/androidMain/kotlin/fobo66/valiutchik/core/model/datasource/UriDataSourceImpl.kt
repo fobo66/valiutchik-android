@@ -25,8 +25,8 @@ internal const val URI_SCHEME = "geo"
 internal const val URI_AUTHORITY = "0,0"
 internal const val URI_PARAM_KEY = "q"
 
-@Inject
 @ContributesBinding(AppScope::class)
+@Inject
 class UriDataSourceImpl : UriDataSource {
     override fun prepareUri(query: CharSequence): Uri = Uri.Builder()
         .scheme(URI_SCHEME)

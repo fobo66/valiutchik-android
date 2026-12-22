@@ -47,8 +47,8 @@ interface AppGraph :
 
     val metroWorkerFactory: MetroWorkerFactory
 
-    @Suppress("InjectDispatcher") // duh
     @Provides
+    @Suppress("InjectDispatcher") // duh
     fun provideDispatcher(): CoroutineDispatcher = Dispatchers.Default
 
     @Provides

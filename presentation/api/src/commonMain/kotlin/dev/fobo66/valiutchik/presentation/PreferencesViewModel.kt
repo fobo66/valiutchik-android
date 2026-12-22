@@ -26,6 +26,8 @@ abstract class PreferencesViewModel : ViewModel() {
     abstract val defaultCityPreference: StateFlow<Long>
     abstract val defaultCityPreferenceValues: StateFlow<ImmutableList<CityPreference>>
     abstract val updateIntervalPreference: StateFlow<Float>
+
     abstract fun updateDefaultCity(newDefaultCity: String): Job
+
     abstract fun updateUpdateInterval(newUpdateInterval: Float): Job
 }

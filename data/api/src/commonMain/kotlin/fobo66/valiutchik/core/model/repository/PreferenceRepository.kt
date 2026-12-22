@@ -24,8 +24,12 @@ import kotlinx.coroutines.flow.Flow
  */
 interface PreferenceRepository {
     fun observeDefaultCityIdPreference(): Flow<Long>
+
     fun observeCities(): Flow<List<City>>
+
     fun observeUpdateIntervalPreference(): Flow<Float>
+
     suspend fun updateDefaultCityIdPreference(newValue: Long)
+
     suspend fun updateUpdateIntervalPreference(newValue: Float)
 }

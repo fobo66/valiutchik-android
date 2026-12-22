@@ -25,11 +25,11 @@ import fobo66.exchangecourcesbelarus.entity.appStateStore
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
-@RequiresApi(Build.VERSION_CODES.BAKLAVA)
 @AppFunctionServiceEntryPoint(
     serviceName = "RatesAppFunctionService",
     appFunctionXmlFileName = "rates_app_function_service"
 )
+@RequiresApi(Build.VERSION_CODES.BAKLAVA)
 abstract class ExchangeRatesAppFunctionsService : AppFunctionService() {
 
     /**

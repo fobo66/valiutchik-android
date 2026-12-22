@@ -97,8 +97,8 @@ fun OpenSourceLicense(
     )
 }
 
-@Preview
 @Composable
+@Preview
 private fun OpenSourceLicensePreview() {
     AppTheme {
         OpenSourceLicense(
@@ -112,8 +112,8 @@ private fun OpenSourceLicensePreview() {
     }
 }
 
-@Preview
 @Composable
+@Preview
 private fun OpenSourceLicensesPreview() {
     AppTheme {
         OpenSourceLicensesScreen(

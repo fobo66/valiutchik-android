@@ -1,5 +1,5 @@
 /*
- *    Copyright 2025 Andrey Mukamolov
+ *    Copyright 2026 Andrey Mukamolov
  *
  *    Licensed under the Apache License, Version 2.0 (the "License");
  *    you may not use this file except in compliance with the License.
@@ -17,7 +17,6 @@
 package fobo66.exchangecourcesbelarus.ui.widget
 
 import android.os.Build
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.expressiveLightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.glance.GlanceComposable
@@ -25,7 +24,6 @@ import androidx.glance.GlanceTheme
 import androidx.glance.material3.ColorProviders
 import dev.fobo66.valiutchik.ui.theme.DarkColors
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 private val WidgetColors =
     ColorProviders(
         light = expressiveLightColorScheme(),
@@ -36,8 +34,8 @@ private val WidgetColors =
 fun ValiutchikWidgetTheme(
     isDynamicColor: Boolean = true,
     content:
-    @GlanceComposable
-    @Composable () -> Unit
+    @Composable
+    @GlanceComposable () -> Unit
 ) {
     val dynamicColor = isDynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     GlanceTheme(

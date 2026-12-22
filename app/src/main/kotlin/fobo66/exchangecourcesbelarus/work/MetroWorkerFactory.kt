@@ -50,6 +50,7 @@ class MetroWorkerFactory(
  * @property value The factory class used as the key. Defaults to the annotated class when omitted.
  */
 @MapKey
+@Retention(AnnotationRetention.RUNTIME)
 @Target(
     AnnotationTarget.FUNCTION,
     AnnotationTarget.FIELD,
@@ -58,5 +59,4 @@ class MetroWorkerFactory(
     AnnotationTarget.CLASS,
     AnnotationTarget.TYPE
 )
-@Retention(AnnotationRetention.RUNTIME)
 public annotation class WorkerFactoryKey(val value: KClass<out ListenableWorker>)

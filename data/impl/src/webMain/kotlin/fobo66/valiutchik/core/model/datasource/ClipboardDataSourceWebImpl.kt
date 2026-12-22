@@ -23,8 +23,8 @@ import io.github.aakira.napier.Napier
 import kotlinx.browser.window
 import kotlinx.coroutines.await
 
-@Inject
 @ContributesBinding(AppScope::class)
+@Inject
 class ClipboardDataSourceWebImpl : ClipboardDataSource {
     @OptIn(ExperimentalWasmJsInterop::class)
     @Suppress("TooGenericExceptionCaught") // interop throws generic exception

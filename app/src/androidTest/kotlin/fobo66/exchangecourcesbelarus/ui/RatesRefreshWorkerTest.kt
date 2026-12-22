@@ -104,9 +104,8 @@ class RatesRefreshWorkerTest {
         try {
             store.updateData { savedState }
             val failingRefresh = object : ForceRefreshExchangeRatesForDefaultCity {
-                override suspend fun invoke() {
+                override suspend fun invoke(): Unit =
                     throw RefreshException(IllegalStateException("Refresh failed"))
-                }
             }
 
             val result = prepareWorker(Data.EMPTY, failingRefresh).doWork()
@@ -125,23 +124,22 @@ class RatesRefreshWorkerTest {
         data: Data,
         refreshDefaultCity: ForceRefreshExchangeRatesForDefaultCity =
             forceRefreshExchangeRatesForDefaultCity
-    ): RatesRefreshWorker =
-        TestListenableWorkerBuilder<RatesRefreshWorker>(
-            context = ApplicationProvider.getApplicationContext(),
-            inputData = data
-        ).setWorkerFactory(
-            object : WorkerFactory() {
-                override fun createWorker(
-                    appContext: Context,
-                    workerClassName: String,
-                    workerParameters: WorkerParameters
-                ): ListenableWorker = RatesRefreshWorker(
-                    loadExchangeRates,
-                    forceRefreshExchangeRates,
-                    refreshDefaultCity,
-                    appContext,
-                    workerParameters
-                )
-            }
-        ).build()
+    ): RatesRefreshWorker = TestListenableWorkerBuilder<RatesRefreshWorker>(
+        context = ApplicationProvider.getApplicationContext(),
+        inputData = data
+    ).setWorkerFactory(
+        object : WorkerFactory() {
+            override fun createWorker(
+                appContext: Context,
+                workerClassName: String,
+                workerParameters: WorkerParameters
+            ): ListenableWorker = RatesRefreshWorker(
+                loadExchangeRates,
+                forceRefreshExchangeRates,
+                refreshDefaultCity,
+                appContext,
+                workerParameters
+            )
+        }
+    ).build()
 }

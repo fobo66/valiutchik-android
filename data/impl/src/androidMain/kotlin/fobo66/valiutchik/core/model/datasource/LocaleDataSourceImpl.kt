@@ -34,8 +34,8 @@ import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 
-@Inject
 @ContributesBinding(AppScope::class)
+@Inject
 class LocaleDataSourceImpl(private val context: Context) : LocaleDataSource {
     override val locale: Flow<LanguageTag> = callbackFlow {
         val localeReceiver = object : BroadcastReceiver() {

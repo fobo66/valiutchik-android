@@ -20,8 +20,8 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
 import kotlinx.serialization.Serializable
 
-@Stable
 @Serializable
+@Stable
 sealed class BestCurrencyRate {
     abstract val key: Long
     abstract val bank: String

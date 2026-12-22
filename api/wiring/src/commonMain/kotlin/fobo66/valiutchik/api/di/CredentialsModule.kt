@@ -26,11 +26,11 @@ import dev.zacsweers.metro.Provides
 @BindingContainer
 @ContributesTo(AppScope::class)
 object CredentialsModule {
-    @Provides
     @Named("GeocodingApiKey")
+    @Provides
     fun provideGeocodingApiKey(): String = Secrets.GEOAPIFY_API_KEY
 
-    @Provides
     @Named("IpGeocodingApiKey")
+    @Provides
     fun provideIpGeocodingApiKey(): String = Secrets.IPGEOCODING_API_KEY
 }

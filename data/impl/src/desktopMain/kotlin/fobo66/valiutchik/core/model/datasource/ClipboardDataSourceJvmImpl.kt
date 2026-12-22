@@ -25,8 +25,8 @@ import java.awt.HeadlessException
 import java.awt.Toolkit
 import java.awt.datatransfer.StringSelection
 
-@Inject
 @ContributesBinding(AppScope::class)
+@Inject
 class ClipboardDataSourceJvmImpl : ClipboardDataSource {
     override suspend fun copyToClipboard(value: CharSequence): Boolean = try {
         Toolkit.getDefaultToolkit()

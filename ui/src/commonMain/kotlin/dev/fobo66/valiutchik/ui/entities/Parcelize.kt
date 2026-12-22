@@ -16,6 +16,6 @@
 
 package dev.fobo66.valiutchik.ui.entities
 
-@Target(AnnotationTarget.CLASS)
 @Retention(AnnotationRetention.BINARY)
+@Target(AnnotationTarget.CLASS)
 expect annotation class Parcelize()

@@ -41,8 +41,8 @@ private fun resolveCurrencyName(value: String, language: String): String = js(
     "new Intl.DisplayNames([language], {type: 'currency', style: 'narrow'}).of(value)"
 )
 
-@Inject
 @ContributesBinding(AppScope::class)
+@Inject
 class FormattingDataSourceWebImpl : FormattingDataSource {
 
     private val cyrillicToBelarusianAssociations: ScatterMap<String, String> by lazy(
@@ -144,10 +144,7 @@ class FormattingDataSourceWebImpl : FormattingDataSource {
         )
     }
 
-    override fun formatCityName(
-        city: City,
-        languageTag: LanguageTag
-    ): String = when (languageTag) {
+    override fun formatCityName(city: City, languageTag: LanguageTag): String = when (languageTag) {
         LANGUAGE_BELARUSIAN, LANGUAGE_BELARUSIAN_VARIANT -> city.belName
         LANGUAGE_PASSTHROUGH, LANGUAGE_PASSTHROUGH_VARIANT -> city.rusName
         else -> city.name

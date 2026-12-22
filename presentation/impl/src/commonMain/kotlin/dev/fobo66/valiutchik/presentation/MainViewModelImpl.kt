@@ -41,9 +41,9 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 
+@ContributesIntoMap(AppScope::class, binding<ViewModel>())
 @Inject
 @ViewModelKey(MainViewModel::class)
-@ContributesIntoMap(AppScope::class, binding<ViewModel>())
 class MainViewModelImpl(
     private val copyCurrencyRateToClipboard: CopyCurrencyRateToClipboard,
     private val findBankOnMap: FindBankOnMap,

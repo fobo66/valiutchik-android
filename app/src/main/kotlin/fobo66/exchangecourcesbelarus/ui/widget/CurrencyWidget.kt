@@ -143,10 +143,10 @@ class CurrencyAppWidgetReceiver : GlanceAppWidgetReceiver() {
         get() = CurrencyWidget()
 }
 
-@PreviewSmallWidget
-@PreviewMediumWidget
-@PreviewLargeWidget
 @Composable
+@PreviewLargeWidget
+@PreviewMediumWidget
+@PreviewSmallWidget
 private fun CurrencyWidgetPreview() {
     ValiutchikWidgetTheme {
         CurrencyWidgetContent(

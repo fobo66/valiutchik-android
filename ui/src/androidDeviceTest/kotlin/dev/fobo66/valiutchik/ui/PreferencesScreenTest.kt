@@ -42,8 +42,8 @@ import org.jetbrains.compose.resources.stringResource
 import valiutchik.ui.generated.resources.Res
 import valiutchik.ui.generated.resources.action_cancel
 
-@SmallTest
 @OptIn(ExperimentalTestApi::class)
+@SmallTest
 class PreferencesScreenTest {
 
     @Test

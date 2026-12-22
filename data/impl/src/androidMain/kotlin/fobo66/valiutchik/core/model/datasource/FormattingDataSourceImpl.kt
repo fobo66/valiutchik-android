@@ -29,8 +29,8 @@ import fobo66.valiutchik.core.entities.LanguageTag
 import io.github.aakira.napier.Napier
 import kotlin.LazyThreadSafetyMode.NONE
 
-@Inject
 @ContributesBinding(AppScope::class)
+@Inject
 class FormattingDataSourceImpl : FormattingDataSource {
     private lateinit var cachedLocale: ULocale
     private var cachedLanguageTag: LanguageTag? = null

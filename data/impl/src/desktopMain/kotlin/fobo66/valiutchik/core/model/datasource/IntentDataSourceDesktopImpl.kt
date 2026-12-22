@@ -26,8 +26,8 @@ import java.awt.Desktop
 import java.awt.HeadlessException
 import kotlinx.io.IOException
 
-@Inject
 @ContributesBinding(AppScope::class)
+@Inject
 class IntentDataSourceDesktopImpl : IntentDataSource {
     override fun resolveIntent(intentUri: Uri): Boolean = try {
         val desktop = Desktop.getDesktop()

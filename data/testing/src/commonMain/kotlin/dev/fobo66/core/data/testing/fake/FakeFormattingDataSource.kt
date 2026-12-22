@@ -34,5 +34,6 @@ class FakeFormattingDataSource : FormattingDataSource {
         currencyCode
 
     override fun formatBankName(name: String, languageTag: LanguageTag): String = name
+
     override fun formatCityName(city: City, languageTag: LanguageTag): String = city.name
 }

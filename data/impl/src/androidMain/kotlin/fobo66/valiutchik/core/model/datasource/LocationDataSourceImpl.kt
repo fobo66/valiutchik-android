@@ -33,8 +33,8 @@ import kotlinx.coroutines.withContext
 
 private const val LOCATION_FIX_TIME_DURATION_HOURS = 3
 
-@Inject
 @ContributesBinding(AppScope::class)
+@Inject
 class LocationDataSourceImpl(
     private val context: Context,
     private val ioDispatcher: CoroutineDispatcher

@@ -36,9 +36,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
+@ContributesIntoMap(AppScope::class, binding<ViewModel>())
 @Inject
 @ViewModelKey(PreferencesViewModel::class)
-@ContributesIntoMap(AppScope::class, binding<ViewModel>())
 class PreferencesViewModelImpl(
     loadDefaultCityPreference: LoadDefaultCityPreference,
     loadUpdateIntervalPreference: LoadUpdateIntervalPreference,

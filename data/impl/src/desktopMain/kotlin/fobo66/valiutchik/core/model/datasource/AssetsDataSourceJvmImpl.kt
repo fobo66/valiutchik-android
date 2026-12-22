@@ -24,8 +24,8 @@ import kotlinx.io.asSource
 import kotlinx.io.buffered
 import kotlinx.io.files.FileNotFoundException
 
-@Inject
 @ContributesBinding(AppScope::class)
+@Inject
 class AssetsDataSourceJvmImpl : AssetsDataSource {
     /**
      * Load file from assets
