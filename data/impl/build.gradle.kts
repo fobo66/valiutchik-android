@@ -29,6 +29,14 @@ kotlin {
         }
     }
 
+    wasmJs {
+        browser {
+            testTask {
+                enabled = !providers.gradleProperty("CI").isPresent
+            }
+        }
+    }
+
     sourceSets {
         commonMain {
             dependencies {

@@ -16,12 +16,15 @@
 
 package fobo66.valiutchik.core.model.datasource
 
+import dev.fobo66.valiutchik.core.db.City
 import fobo66.valiutchik.core.util.CURRENCY_NAME_US_DOLLAR
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class FormattingDataSourceWebTest {
     private val formattingDataSource: FormattingDataSource = FormattingDataSourceWebImpl()
+
+    private val city = City(1, "test", "test2", "test3")
 
     @Test
     fun formatCurrency() {
@@ -75,5 +78,11 @@ class FormattingDataSourceWebTest {
     fun transliterateToBelarusianLocale() {
         val result = formattingDataSource.formatBankName(BANK_NAME, BELARUSIAN_TAG)
         assertEquals(BELARUSIFIED_BANK_NAME, result)
+    }
+
+    @Test
+    fun `city name`() {
+        val result = formattingDataSource.formatCityName(city, BELARUSIAN_TAG)
+        assertEquals(result, city.belName)
     }
 }
