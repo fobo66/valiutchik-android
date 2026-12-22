@@ -23,6 +23,7 @@
   <application
       android:name=".App"
       android:allowBackup="true"
+      android:appComponentFactory="dev.zacsweers.metrox.android.MetroAppComponentFactory"
       android:enableOnBackInvokedCallback="true"
       android:fullBackupOnly="true"
       android:icon="@mipmap/ic_launcher"
@@ -30,7 +31,6 @@
       android:localeConfig="@xml/locales_config"
       android:roundIcon="@mipmap/ic_launcher_round"
       android:theme="@style/ExchangeCoursesTheme"
-      android:appComponentFactory="dev.zacsweers.metrox.android.MetroAppComponentFactory"
       tools:replace="android:appComponentFactory"
       tools:targetApi="tiramisu">
     <profileable android:shell="true" />
@@ -38,7 +38,8 @@
     <activity
         android:name=".ui.MainActivity"
         android:exported="true"
-        android:theme="@style/Splash">
+        android:theme="@style/Splash"
+        tools:ignore="Instantiatable">
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
 
@@ -76,8 +77,8 @@
 
     <service
         android:name=".mcp.RatesAppFunctionService"
-        android:permission="android.permission.BIND_APP_FUNCTION_SERVICE"
         android:exported="true"
+        android:permission="android.permission.BIND_APP_FUNCTION_SERVICE"
         tools:targetApi="36">
       <property
           android:name="android.app.appfunctions.schema"
@@ -85,6 +86,7 @@
       <property
           android:name="android.app.appfunctions.v2"
           android:value="rates_app_function_service.xml" />
+
       <intent-filter>
         <action android:name="android.app.appfunctions.AppFunctionService" />
       </intent-filter>
