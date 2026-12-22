@@ -58,7 +58,9 @@ kotlin {
     wasmJs {
         browser {
             testTask {
-                useKarma()
+                useKarma {
+                    useChromeHeadless()
+                }
             }
         }
     }
