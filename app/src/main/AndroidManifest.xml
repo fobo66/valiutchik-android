@@ -96,6 +96,7 @@
     <property
         android:name="android.app.appfunctions.app_metadata"
         android:resource="@xml/app_metadata" />
+    <meta-data android:name="com.google.ar.core" android:value="optional" />
   </application>
 
 </manifest>
