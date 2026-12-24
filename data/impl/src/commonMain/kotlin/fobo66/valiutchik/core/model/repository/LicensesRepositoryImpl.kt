@@ -35,7 +35,15 @@ class LicensesRepositoryImpl(
     ).use { licensesFile ->
         return licensesDataSource.decodeLicenses(licensesFile)
             ?.map {
-                    (val uniqueId, val artifactVersion, val name, val description, val website, val developers, val licenses)
+                    (
+                        val uniqueId,
+                        val artifactVersion,
+                        val name,
+                        val description,
+                        val website,
+                        val developers,
+                        val licenses
+                    )
                 ->
                 OpenSourceLicensesItem(
                     dependency = uniqueId,
