@@ -32,7 +32,7 @@ android {
         applicationId = "fobo66.exchangecourcesbelarus"
 
         versionCode = 25
-        versionName = "1.15.1"
+        versionName = "1.16.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

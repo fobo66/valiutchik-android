@@ -5,3 +5,8 @@
 -dontwarn com.android.extensions.xr.node.*
 -dontwarn com.android.extensions.xr.splitengine.*
 -dontwarn com.android.extensions.xr.subspace.*
+-dontwarn android.extensions.xr.XrExtensions
+-dontwarn android.extensions.xr.node.InputEvent$HitInfo
+-dontwarn android.extensions.xr.node.InputEvent
+-dontwarn android.extensions.xr.node.Mat4f
+-dontwarn android.extensions.xr.node.Vec3
