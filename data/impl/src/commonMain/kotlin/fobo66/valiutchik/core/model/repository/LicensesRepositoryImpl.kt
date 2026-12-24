@@ -34,15 +34,17 @@ class LicensesRepositoryImpl(
         "open_source_licenses.json"
     ).use { licensesFile ->
         return licensesDataSource.decodeLicenses(licensesFile)
-            ?.map { library ->
+            ?.map {
+                    (val uniqueId, val artifactVersion, val name, val description, val website, val developers, val licenses)
+                ->
                 OpenSourceLicensesItem(
-                    dependency = library.uniqueId,
-                    description = library.description,
-                    developers = library.developers.mapNotNull { it.name },
-                    licenses = library.licenses.map { it.name },
-                    project = library.name,
-                    url = library.website,
-                    version = library.artifactVersion.orEmpty()
+                    dependency = uniqueId,
+                    description = description,
+                    developers = developers.mapNotNull { it.name },
+                    licenses = licenses.map { it.name },
+                    project = name,
+                    url = website,
+                    version = artifactVersion.orEmpty()
                 )
             } ?: emptyList()
     }
