@@ -35,6 +35,8 @@
       tools:targetApi="tiramisu">
     <profileable android:shell="true" />
 
+    <memory-budget android:maxMb="128" />
+
     <activity
         android:name=".ui.MainActivity"
         android:exported="true"
