@@ -22,8 +22,6 @@ import androidx.appfunctions.AppFunctionDeclaration
 import androidx.appfunctions.AppFunctionService
 import androidx.appfunctions.AppFunctionServiceEntryPoint
 import fobo66.exchangecourcesbelarus.entity.appStateStore
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.map
 
 @AppFunctionServiceEntryPoint(
     serviceName = "RatesAppFunctionService",
@@ -40,10 +38,8 @@ abstract class ExchangeRatesAppFunctionsService : AppFunctionService() {
      */
     @AppFunctionDeclaration(isDescribedByKDoc = true)
     suspend fun loadExchangeRateForCurrency(currency: String): String? {
-        val rate = appStateStore.data
-            .map { state -> state.rates.firstOrNull { it.currencyName == currency } }
-            .first()
-
+        val rates = appStateStore.fetchCurrentData().rates
+        val rate = rates.firstOrNull { it.currencyName == currency }
         return rate?.rateValue
     }
 }
