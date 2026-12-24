@@ -19,6 +19,7 @@ package fobo66.valiutchik.core.model.datasource
 import com.google.common.truth.Truth.assertThat
 import fobo66.valiutchik.core.util.CURRENCY_NAME_US_DOLLAR
 import kotlin.test.Test
+import kotlin.test.assertEquals
 
 class FormattingDataSourceIcuImplTest {
     private val formattingDataSource: FormattingDataSource =
@@ -82,5 +83,11 @@ class FormattingDataSourceIcuImplTest {
     fun transliterateToBelarusianLocale() {
         val result = formattingDataSource.formatBankName(BANK_NAME, BELARUSIAN_TAG)
         assertThat(result).isEqualTo(BELARUSIFIED_BANK_NAME)
+    }
+
+    @Test
+    fun `city name`() {
+        val result = formattingDataSource.formatCityName(city, BELARUSIAN_TAG)
+        assertEquals(result, city.belName)
     }
 }

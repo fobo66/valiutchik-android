@@ -20,6 +20,7 @@ import androidx.test.filters.SmallTest
 import com.google.common.truth.Truth.assertThat
 import fobo66.valiutchik.core.util.CURRENCY_NAME_US_DOLLAR
 import kotlin.test.Test
+import kotlin.test.assertEquals
 
 @SmallTest
 class FormattingDataSourceImplTest {
@@ -84,5 +85,17 @@ class FormattingDataSourceImplTest {
     fun transliterateToBelarusianLocale() {
         val result = formattingDataSource.formatBankName(BANK_NAME, BELARUSIAN_TAG)
         assertThat(result).isEqualTo(BELARUSIFIED_BANK_NAME)
+    }
+
+    @Test
+    fun `city name`() {
+        val result = formattingDataSource.formatCityName(city, BELARUSIAN_TAG)
+        assertEquals(result, city.belName)
+    }
+
+    @Test
+    fun `city name default`() {
+        val result = formattingDataSource.formatCityName(city, TAG)
+        assertEquals(result, city.name)
     }
 }

@@ -16,6 +16,8 @@
 
 package fobo66.valiutchik.core.model.datasource
 
+import dev.fobo66.valiutchik.core.db.City
+
 internal const val RAW_RATE = 1.23
 internal const val LONG_RATE = 1.2345679
 internal const val RATE = "BYN 1.23"
@@ -27,3 +29,5 @@ internal const val CURRENCY_NAME_PLURAL = "US dollars"
 internal const val TAG = "en-US"
 internal const val BELARUSIAN_TAG = "be-BY"
 internal const val PASSTHROUGH_TAG = "ru-RU"
+
+internal val city = City(1, "test", "test2", "test3")

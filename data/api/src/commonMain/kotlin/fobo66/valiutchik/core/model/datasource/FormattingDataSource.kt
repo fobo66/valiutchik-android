@@ -20,7 +20,7 @@ import dev.fobo66.valiutchik.core.db.City
 import fobo66.valiutchik.core.entities.LanguageTag
 
 const val LANG_BELARUSIAN = "bel"
-const val LANG_RU = "rus"
+const val LANG_PASSTHROUGH = "rus"
 const val BYN = "BYN"
 const val CYRILLIC_LATIN = "Cyrillic-Latin"
 const val BELARUSIAN_TRANSLITERATOR_ID = "Any_be-Cyrillic"

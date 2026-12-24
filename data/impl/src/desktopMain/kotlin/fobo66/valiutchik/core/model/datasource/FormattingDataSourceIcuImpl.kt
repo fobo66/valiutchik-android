@@ -28,11 +28,6 @@ import dev.zacsweers.metro.Inject
 import fobo66.valiutchik.core.entities.LanguageTag
 import kotlin.LazyThreadSafetyMode.NONE
 
-private const val LANGUAGE_TAG_BELARUSIAN = "be"
-private const val LANGUAGE_TAG_BELARUSIAN_VARIANT = "be-Latn-BY"
-private const val LANGUAGE_TAG_PASSTHROUGH = "ru"
-private const val LANGUAGE_TAG_PASSTHROUGH_VARIANT = "ru-RU"
-
 @ContributesBinding(AppScope::class)
 @Inject
 class FormattingDataSourceIcuImpl : FormattingDataSource {
@@ -53,7 +48,7 @@ class FormattingDataSourceIcuImpl : FormattingDataSource {
         }
         val languageCode = ULocale.forLanguageTag(languageTag).isO3Language
 
-        return if (languageCode == LANG_RU) {
+        return if (languageCode == LANG_PASSTHROUGH) {
             name
         } else {
             transliterate(
@@ -63,11 +58,12 @@ class FormattingDataSourceIcuImpl : FormattingDataSource {
         }
     }
 
-    override fun formatCityName(city: City, languageTag: LanguageTag): String = when (languageTag) {
-        LANG_BELARUSIAN, LANGUAGE_TAG_BELARUSIAN, LANGUAGE_TAG_BELARUSIAN_VARIANT -> city.belName
-        LANG_RU, LANGUAGE_TAG_PASSTHROUGH, LANGUAGE_TAG_PASSTHROUGH_VARIANT -> city.rusName
-        else -> city.name
-    }
+    override fun formatCityName(city: City, languageTag: LanguageTag): String =
+        when (ULocale.forLanguageTag(languageTag).isO3Language) {
+            LANG_BELARUSIAN -> city.belName
+            LANG_PASSTHROUGH -> city.rusName
+            else -> city.name
+        }
 
     override fun formatCurrencyName(
         currencyCode: String,
