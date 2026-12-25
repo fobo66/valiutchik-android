@@ -23,4 +23,4 @@ package fobo66.valiutchik.core
 
 const val KEY_DEFAULT_CITY = "default_city"
 const val KEY_DEFAULT_CITY_ID = "default_city_id"
-const val KEY_UPDATE_INTERVAL = "update_interval"
+const val KEY_UPDATE_INTERVAL = "update_interval_new"
