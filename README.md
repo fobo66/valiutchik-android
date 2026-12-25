@@ -3,7 +3,8 @@
 [![Android CI](https://github.com/fobo66/valiutchik-android/actions/workflows/android.yml/badge.svg)](https://github.com/fobo66/valiutchik-android/actions/workflows/android.yml)
 
 This is an Android app for finding best exchange rates in Belarus. Available
-on [Google Play](https://play.google.com/store/apps/details?id=fobo66.exchangecourcesbelarus)
+on [Google Play](https://play.google.com/store/apps/details?id=fobo66.exchangecourcesbelarus), as well
+as the [desktop app](https://github.com/fobo66/valiutchik-android/releases)
 
 App allows to quickly load the best exchange rates in some cities of Belarus. By clicking on list
 item users can find nearest bank offices with best rates on the map. By long pressing on the
@@ -12,8 +13,8 @@ currency card users can copy currency rate to clipboard, e.g. for pasting into t
 Info about exchange rates provided by [MyFin](https://myfin.by).
 
 This is a small project of mine aimed to be the polygon for the newest and shiniest stuff in
-Android. It features 100% Kotlin, Koin, coroutines, Clean Architecture, Room, AndroidX Benchmark and
-unit tests. Any contributions are welcome.
+Android and Multiplatform. It features 100% Kotlin, included build plugins, Metro, coroutines,
+Clean Architecture, SQLDelight, AndroidX Benchmark and tests (unit and instrumented). Any contributions are welcome.
 
 Project's kanban board with plans and work in progress can be viewed [here](https://trello.com/b/0nMEURAL/valiutchik)
 
